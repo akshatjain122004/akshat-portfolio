@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" font-family="IBM Plex Sans, Segoe UI, sans-serif">
+<rect width="400" height="250" fill="#E8EBFD"/>
+<circle cx="330" cy="40" r="70" fill="#CBD1FA" opacity=".55"/><circle cx="60" cy="225" r="60" fill="#CBD1FA" opacity=".45"/>
+<g fill="none" stroke="#1E2340" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M40 70h120a12 12 0 0 1 12 12v40a12 12 0 0 1-12 12H80l-18 16v-16H40a12 12 0 0 1-12-12V82a12 12 0 0 1 12-12Z" fill="#FFFFFF"/>
+<text x="46" y="101" font-size="13" font-weight="600" fill="#1E2340" stroke="none">Top 5 products</text>
+<text x="46" y="120" font-size="13" fill="#5A6178" stroke="none">by revenue?</text>
+<path d="M182 104h34" stroke="#4C5BD4" stroke-dasharray="5 6"/><path d="M210 96l8 8-8 8" stroke="#4C5BD4"/>
+<ellipse cx="270" cy="70" rx="40" ry="13" fill="#FFFFFF"/>
+<path d="M230 70v80c0 7 18 13 40 13s40-6 40-13V70" fill="#FFFFFF"/>
+<path d="M230 97c0 7 18 13 40 13s40-6 40-13M230 124c0 7 18 13 40 13s40-6 40-13" fill="none"/>
+<ellipse cx="270" cy="70" rx="40" ry="13" fill="#4C5BD4" fill-opacity=".18"/>
+<circle cx="318" cy="150" r="24" fill="#FFFFFF"/><circle cx="318" cy="150" r="14" fill="#4C5BD4" fill-opacity=".2"/><path d="M335 167l20 20" stroke-width="6"/>
+<rect x="60" y="170" width="140" height="56" rx="10" fill="#FFFFFF"/>
+<rect x="74" y="200" width="14" height="16" rx="2" fill="#4C5BD4" stroke="none"/><rect x="96" y="188" width="14" height="28" rx="2" fill="#4C5BD4" stroke="none"/><rect x="118" y="194" width="14" height="22" rx="2" fill="#4C5BD4" fill-opacity=".6" stroke="none"/><rect x="140" y="182" width="14" height="34" rx="2" fill="#4C5BD4" stroke="none"/><rect x="162" y="204" width="14" height="12" rx="2" fill="#4C5BD4" fill-opacity=".6" stroke="none"/>
+</g></svg>

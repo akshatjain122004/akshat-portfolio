@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" font-family="IBM Plex Sans, Segoe UI, sans-serif">
+<rect width="400" height="250" fill="#FCEFE4"/>
+<circle cx="330" cy="40" r="70" fill="#F6D5BC" opacity=".55"/><circle cx="60" cy="225" r="60" fill="#F6D5BC" opacity=".45"/>
+<g fill="none" stroke="#1E2340" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M110 60v130M80 196h60" /><circle cx="110" cy="56" r="6" fill="#B4532A"/>
+<path d="M60 80h100"/><path d="M60 80l-20 48M60 80l20 48M160 80l-20 48M160 80l20 48" stroke-width="1.8"/>
+<path d="M36 128h48a24 12 0 0 1-48 0Z" fill="#FFFFFF"/><path d="M136 128h48a24 12 0 0 1-48 0Z" fill="#FFFFFF"/>
+<rect x="196" y="48" width="104" height="140" rx="10" fill="#FFFFFF"/>
+<text x="210" y="76" font-size="15" font-weight="700" fill="#B4532A" stroke="none">§ 138</text>
+<path d="M210 92h74M210 108h62M210 124h74M210 140h50M210 156h68" stroke="#B7BDD0" stroke-width="3"/>
+<text x="210" y="178" font-size="10" fill="#5A6178" stroke="none">प्रारूप · Draft</text>
+<rect x="316" y="92" width="34" height="56" rx="17" fill="#FFFFFF"/><rect x="322" y="100" width="22" height="34" rx="11" fill="#4C5BD4" fill-opacity=".2" stroke="none"/>
+<path d="M306 128a27 27 0 0 0 54 0M333 156v20M320 178h26"/>
+<path d="M368 112c6 6 6 26 0 32M376 104c10 10 10 38 0 48" stroke="#B4532A" stroke-width="2"/>
+</g></svg>

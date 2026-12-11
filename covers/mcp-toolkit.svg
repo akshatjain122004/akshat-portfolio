@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" font-family="IBM Plex Sans, Segoe UI, sans-serif">
+<rect width="400" height="250" fill="#EEE8FC"/>
+<circle cx="330" cy="40" r="70" fill="#D7CAF6" opacity=".55"/><circle cx="60" cy="225" r="60" fill="#D7CAF6" opacity=".45"/>
+<g fill="none" stroke="#1E2340" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M200 125H110M200 125h90M200 125v-62" stroke="#7046D8" stroke-dasharray="5 6"/>
+<rect x="166" y="92" width="68" height="68" rx="16" fill="#FFFFFF"/>
+<path d="M180 92v-10M200 92v-10M220 92v-10M180 160v10M200 160v10M220 160v10M166 106h-10M166 126h-10M166 146h-10M234 106h10M234 126h10M234 146h10" stroke-width="2"/>
+<text x="200" y="133" font-size="20" font-weight="700" text-anchor="middle" fill="#7046D8" stroke="none">AI</text>
+<ellipse cx="80" cy="104" rx="28" ry="9" fill="#FFFFFF"/><path d="M52 104v44c0 5 13 9 28 9s28-4 28-9v-44" fill="#FFFFFF"/><path d="M52 126c0 5 13 9 28 9s28-4 28-9" fill="none"/>
+<rect x="290" y="96" width="62" height="78" rx="8" fill="#FFFFFF"/><path d="M302 116h38M302 130h30M302 144h38M302 158h22" stroke="#B7BDD0" stroke-width="3"/>
+<circle cx="200" cy="44" r="24" fill="#FFFFFF"/><circle cx="192" cy="36" r="4"/><circle cx="192" cy="54" r="4"/><circle cx="210" cy="42" r="4"/><path d="M192 40v10M192 50c0-6 18-2 18-4" fill="none" stroke-width="2"/>
+<path d="M200 182l24 9v18c0 14-10 22-24 27-14-5-24-13-24-27v-18l24-9Z" fill="#FFFFFF"/><path d="M190 208l7 7 13-14" stroke="#7046D8" stroke-width="3"/>
+</g></svg>

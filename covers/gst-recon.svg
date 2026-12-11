@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" font-family="IBM Plex Sans, Segoe UI, sans-serif">
+<rect width="400" height="250" fill="#FFF4DC"/>
+<circle cx="330" cy="40" r="70" fill="#F8DFA6" opacity=".55"/><circle cx="60" cy="225" r="60" fill="#F8DFA6" opacity=".45"/>
+<g fill="none" stroke="#1E2340" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<rect x="56" y="44" width="110" height="150" rx="10" fill="#FFFFFF"/>
+<text x="70" y="72" font-size="13" font-weight="700" fill="#1E2340" stroke="none">Your register</text>
+<path d="M70 92h60M70 116h70M70 140h56M70 164h66" stroke="#B7BDD0" stroke-width="3"/>
+<rect x="234" y="44" width="110" height="150" rx="10" fill="#FFFFFF"/>
+<text x="248" y="72" font-size="13" font-weight="700" fill="#1E2340" stroke="none">GSTR-2B</text>
+<path d="M248 92h60M248 116h70M248 164h66" stroke="#B7BDD0" stroke-width="3"/><path d="M248 140h56" stroke="#F0C8C2" stroke-width="3" stroke-dasharray="4 5"/>
+<circle cx="200" cy="92" r="11" fill="#1E8A5A" stroke="none"/><path d="M195 92l4 4 7-8" stroke="#FFFFFF" stroke-width="2.5"/>
+<circle cx="200" cy="116" r="11" fill="#1E8A5A" stroke="none"/><path d="M195 116l4 4 7-8" stroke="#FFFFFF" stroke-width="2.5"/>
+<circle cx="200" cy="140" r="11" fill="#C0392B" stroke="none"/><path d="M196 136l8 8M204 136l-8 8" stroke="#FFFFFF" stroke-width="2.5"/>
+<circle cx="200" cy="164" r="11" fill="#1E8A5A" stroke="none"/><path d="M195 164l4 4 7-8" stroke="#FFFFFF" stroke-width="2.5"/>
+<circle cx="140" cy="200" r="30" fill="#C27C00"/><text x="140" y="211" font-size="30" font-weight="700" text-anchor="middle" fill="#FFFFFF" stroke="none">₹</text>
+<circle cx="330" cy="196" r="20" fill="#FFFFFF"/><path d="M344 210l16 16" stroke-width="5"/>
+</g></svg>
