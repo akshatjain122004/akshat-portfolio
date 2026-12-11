@@ -1,1332 +1,941 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Akshat Jain | Data Scientist and ML Engineer</title>
-
-    <!-- SEO Meta Tags -->
-    <meta name="description"
-        content="Akshat Jain - Machine learning practitioner building data-driven systems with Python and real-world datasets.">
-    <meta name="keywords" content="Akshat Jain, AI & Data Science Student | Machine Learning | Python | Data Analysis">
-    <meta name="author" content="Akshat Jain">
-
-    <!-- Open Graph / Social Media -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Akshat Jain | Data Scientist">
-    <meta property="og:description"
-        content="Machine learning practitioner building data-driven systems with Python and real-world datasets.">
-    <meta property="og:url" content="https://akshatjain122004.com">
-
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Akshat Jain | Data Scientist">
-    <meta name="twitter:description"
-        content="Machine learning practitioner building data-driven systems with Python and real-world datasets.">
-    <meta name="twitter:creator" content="@akshatjain1204">
-    <style>
-        :root {
-            --background: #1e1e1e;
-            --terminal-bg: #2d2d2d;
-            --text-color: #f8f8f8;
-            --prompt-color: #57c754;
-            --accent-color: #57c754;
-            --path-color: #57c7c4;
-            --link-color: #57c754;
-            --link-hover: #7de87a;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
-        }
-
-        body {
-            background-color: var(--background);
-            color: var(--text-color);
-            padding: 2rem;
-            line-height: 1.6;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 800px;
-        }
-
-        .terminal {
-            background-color: var(--terminal-bg);
-            border-radius: 8px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-            overflow: hidden;
-            width: 100%;
-        }
-
-        .terminal-header {
-            background: linear-gradient(to bottom, #e4e4e4, #c8c8c8);
-            height: 28px;
-            display: flex;
-            align-items: center;
-            padding: 0 10px;
-            position: relative;
-        }
-
-        .terminal-buttons {
-            display: flex;
-            gap: 6px;
-        }
-
-        .terminal-button {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-        }
-
-        .close-button {
-            background-color: #ff5f56;
-            border: 1px solid #e0443e;
-        }
-
-        .minimize-button {
-            background-color: #ffbd2e;
-            border: 1px solid #dea123;
-        }
-
-        .maximize-button {
-            background-color: #27c93f;
-            border: 1px solid #1aab29;
-        }
-
-        .terminal-title {
-            position: absolute;
-            left: 0;
-            right: 0;
-            text-align: center;
-            font-size: 13px;
-            color: #4d4d4d;
-            pointer-events: none;
-        }
-
-        .terminal-body {
-            padding: 12px;
-            font-size: 14px;
-            height: 500px;
-            overflow-y: auto;
-            white-space: pre-wrap;
-            scroll-behavior: smooth;
-        }
-
-        .prompt {
-            color: var(--prompt-color);
-            margin-right: 5px;
-            white-space: nowrap;
-        }
-
-        .path {
-            color: var(--path-color);
-            margin-right: 5px;
-            white-space: nowrap;
-        }
-
-        .output-line {
-            margin-bottom: 10px;
-            line-height: 1.5;
-            word-wrap: break-word;
-        }
-
-        .link {
-            color: var(--link-color);
-            text-decoration: none;
-            border-bottom: 1px dotted var(--link-color);
-            transition: color 0.3s ease;
-        }
-
-        .link:hover {
-            color: var(--link-hover);
-        }
-
-        #terminal-input {
-            background: transparent;
-            border: none;
-            outline: none;
-            color: var(--text-color);
-            font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
-            font-size: 14px;
-            flex: 1;
-            caret-color: var(--text-color);
-        }
-
-        @keyframes blink {
-
-            0%,
-            50% {
-                opacity: 1;
-            }
-
-            51%,
-            100% {
-                opacity: 0;
-            }
-        }
-
-        @keyframes matrixRain {
-            0% {
-                transform: translateY(-100%);
-                opacity: 0;
-            }
-
-            10% {
-                opacity: 1;
-            }
-
-            90% {
-                opacity: 1;
-            }
-
-            100% {
-                transform: translateY(100vh);
-                opacity: 0;
-            }
-        }
-
-        .matrix-rain {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 9999;
-            overflow: hidden;
-        }
-
-        .matrix-column {
-            position: absolute;
-            top: -100%;
-            color: #00ff00;
-            font-size: 20px;
-            line-height: 20px;
-            animation: matrixRain 3s linear;
-            text-shadow: 0 0 5px #00ff00;
-        }
-
-        @keyframes hackingProgress {
-            0% {
-                width: 0%;
-            }
-
-            100% {
-                width: 100%;
-            }
-        }
-
-        .progress-bar {
-            height: 20px;
-            background: linear-gradient(90deg, #00ff00, #00aa00);
-            animation: hackingProgress 2s ease-out forwards;
-            box-shadow: 0 0 10px #00ff00;
-        }
-
-        @keyframes coffeeStream {
-            0% {
-                transform: translateY(0) scaleY(0);
-                opacity: 0;
-            }
-
-            50% {
-                opacity: 1;
-            }
-
-            100% {
-                transform: translateY(20px) scaleY(1);
-                opacity: 0;
-            }
-        }
-
-        .coffee-animation {
-            display: inline-block;
-            animation: pulse 2s ease-in-out infinite;
-        }
-
-        @keyframes pulse {
-
-            0%,
-            100% {
-                transform: scale(1);
-            }
-
-            50% {
-                transform: scale(1.05);
-            }
-        }
-
-        @keyframes glitchText {
-            0% {
-                transform: translate(0);
-            }
-
-            20% {
-                transform: translate(-2px, 2px);
-            }
-
-            40% {
-                transform: translate(-2px, -2px);
-            }
-
-            60% {
-                transform: translate(2px, 2px);
-            }
-
-            80% {
-                transform: translate(2px, -2px);
-            }
-
-            100% {
-                transform: translate(0);
-            }
-        }
-
-        .glitch {
-            animation: glitchText 0.3s infinite;
-        }
-
-        @keyframes fadeInOut {
-
-            0%,
-            100% {
-                opacity: 0;
-            }
-
-            50% {
-                opacity: 1;
-            }
-        }
-
-        .crack {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 10000;
-            background:
-                linear-gradient(90deg, transparent 48%, #ff0000 48%, #ff0000 52%, transparent 52%),
-                linear-gradient(45deg, transparent 48%, #ff0000 48%, #ff0000 52%, transparent 52%),
-                linear-gradient(-45deg, transparent 48%, #ff0000 48%, #ff0000 52%, transparent 52%),
-                linear-gradient(30deg, transparent 48%, #8b0000 48%, #8b0000 52%, transparent 52%),
-                linear-gradient(-30deg, transparent 48%, #8b0000 48%, #8b0000 52%, transparent 52%),
-                linear-gradient(60deg, transparent 48%, #ff4444 48%, #ff4444 52%, transparent 52%);
-            background-size: 100% 100%, 200% 200%, 200% 200%, 150% 150%, 150% 150%, 300% 300%;
-            background-position: center, 30% 40%, 70% 40%, 20% 60%, 80% 60%, 50% 50%;
-            opacity: 0;
-            animation: crackAppear 2s forwards;
-        }
-
-        @keyframes crackAppear {
-            0% {
-                opacity: 0;
-            }
-
-            100% {
-                opacity: 0.8;
-            }
-        }
-
-        @keyframes flickerLights {
-
-            0%,
-            100% {
-                filter: brightness(1);
-            }
-
-            10% {
-                filter: brightness(0.3);
-            }
-
-            15% {
-                filter: brightness(1);
-            }
-
-            25% {
-                filter: brightness(0.2);
-            }
-
-            30% {
-                filter: brightness(1);
-            }
-
-            45% {
-                filter: brightness(0.4);
-            }
-
-            50% {
-                filter: brightness(1);
-            }
-        }
-
-        @keyframes flipPage {
-            0% {
-                transform: rotate(0deg) scale(1);
-            }
-
-            20% {
-                transform: rotate(5deg) scale(1.02);
-            }
-
-            40% {
-                transform: rotate(-5deg) scale(1.02);
-            }
-
-            60% {
-                transform: rotate(5deg) scale(1.02);
-            }
-
-            80% {
-                transform: rotate(-5deg) scale(1.02);
-            }
-
-            100% {
-                transform: rotate(180deg) scale(1);
-            }
-        }
-
-        .upside-down {
-            animation: flipPage 3s ease-in-out forwards, flickerLights 3s ease-in-out;
-        }
-
-        .stranger-text {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 48px;
-            color: #ff0000;
-            text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000, 0 0 30px #ff0000;
-            z-index: 10001;
-            font-family: 'Courier New', monospace;
-            font-weight: bold;
-            animation: fadeInOut 3s forwards;
-            pointer-events: none;
-            letter-spacing: 5px;
-        }
-
-        .typing-effect {
-            overflow: hidden;
-            white-space: nowrap;
-            border-right: 2px solid var(--text-color);
-            animation: typing 2s steps(40) forwards, blink 0.8s step-end infinite;
-        }
-
-        @keyframes typing {
-            from {
-                width: 0;
-            }
-
-            to {
-                width: 100%;
-            }
-        }
-
-        .input-line {
-            display: flex;
-            margin-bottom: 10px;
-        }
-
-        .ascii-art {
-            color: var(--prompt-color);
-            line-height: 1.2;
-            margin-bottom: 15px;
-        }
-
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 5px;
-        }
-
-        .tag {
-            background-color: rgba(87, 199, 84, 0.2);
-            color: var(--accent-color);
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-size: 12px;
-        }
-
-        .project {
-            margin-bottom: 15px;
-            border-left: 2px solid var(--accent-color);
-            padding-left: 10px;
-        }
-
-        .help-command {
-            color: var(--accent-color);
-            font-weight: bold;
-        }
-
-        .command-description {
-            color: #a0a0a0;
-            padding-left: 20px;
-            margin-bottom: 8px;
-        }
-
-        .autocomplete-hint {
-            color: #666;
-            margin-top: 5px;
-            font-size: 12px;
-        }
-
-        .command-button {
-            display: inline-block;
-            background-color: rgba(87, 199, 84, 0.15);
-            color: var(--accent-color);
-            padding: 4px 10px;
-            margin: 4px;
-            border-radius: 4px;
-            cursor: pointer;
-            border: 1px solid rgba(87, 199, 84, 0.3);
-            font-size: 12px;
-            transition: all 0.2s ease;
-        }
-
-        .command-button:hover {
-            background-color: rgba(87, 199, 84, 0.3);
-            border-color: var(--accent-color);
-        }
-
-        .mobile-commands {
-            display: none;
-            padding: 10px;
-            background-color: rgba(0, 0, 0, 0.2);
-            border-radius: 6px;
-            margin-bottom: 10px;
-            flex-wrap: wrap;
-        }
-
-        .easter-egg {
-            color: #ff69b4;
-        }
-
-        .success {
-            color: var(--accent-color);
-        }
-
-        .warning {
-            color: #ffbd2e;
-        }
-
-        a {
-            color: var(--link-color);
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        @media (max-width: 600px) {
-            body {
-                padding: 1rem;
-            }
-
-            .terminal-body {
-                font-size: 12px;
-                height: 400px;
-            }
-
-            .mobile-commands {
-                display: flex;
-            }
-
-            .ascii-art {
-                font-size: 10px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akshat Jain | AI &amp; ML Engineer</title>
+<meta name="description" content="Akshat Jain builds AI products that call the language model only when they need to: NL2SQL, voice agents, MCP servers and more.">
+<meta property="og:title" content="Akshat Jain | AI & ML Engineer">
+<meta property="og:description" content="AI products that call the language model only when they need to. Case studies, resume and contact.">
+<meta property="og:url" content="https://akshatjain.info/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:creator" content="@akshatjain1204">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2313203A'/%3E%3Ccircle cx='46' cy='18' r='7' fill='%23E3A33A'/%3E%3Ctext x='12' y='48' font-family='Arial' font-weight='700' font-size='30' fill='%23F2F4F7'%3EAJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mist:#F2F4F7;
+  --white:#FFFFFF;
+  --ink:#13203A;
+  --ink-2:#4A5670;
+  --ink-3:#6B7790;
+  --line:#D5DBE4;
+  --line-soft:#E4E8EE;
+  --marigold:#E3A33A;
+  --marigold-soft:#FBEFD9;
+  --marigold-ink:#8A5A0F;
+  --live:#2E7D5B;
+  --live-soft:#E1F1E9;
+  --navy-2:#1E2E50;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --wrap:1180px;
+  --pad:clamp(20px, 4vw, 48px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--mist);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--display);margin:0;line-height:1.1;letter-spacing:-.015em}
+p{margin:0}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--white);padding:10px 16px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 15px/1 var(--body);padding:14px 20px;border-radius:999px;text-decoration:none;border:1.5px solid var(--ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn svg{width:17px;height:17px;flex:none}
+.btn-primary{background:var(--ink);color:var(--white)}
+.btn-primary:hover{background:var(--navy-2)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--white)}
+.btn[aria-disabled="true"]{border-style:dashed;border-color:var(--line);color:var(--ink-3);cursor:default;background:transparent}
+
+/* Header */
+.site-head{position:sticky;top:0;z-index:20;background:rgba(242,244,247,.88);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.site-head.scrolled{border-bottom-color:var(--line)}
+.head-row{display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 19px/1 var(--display);letter-spacing:-.01em}
+.brand-mark{width:30px;height:30px;border-radius:8px;background:var(--ink);position:relative;flex:none}
+.brand-mark::after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--marigold);right:6px;top:6px}
+.nav{display:flex;align-items:center;gap:6px}
+.nav a{text-decoration:none;font-weight:500;font-size:15px;color:var(--ink-2);padding:8px 12px;border-radius:8px}
+.nav a:hover{color:var(--ink);background:var(--white)}
+.nav .btn{padding:10px 16px;margin-left:8px;color:var(--white)}
+@media (max-width:760px){.nav a:not(.btn){display:none}}
+
+/* Hero */
+.hero{padding:clamp(48px,8vw,104px) 0 clamp(56px,7vw,96px)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center}
+.availability{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:var(--ink-2);margin-bottom:28px}
+.availability i{width:9px;height:9px;border-radius:50%;background:var(--live);box-shadow:0 0 0 4px var(--live-soft)}
+.hero h1{font-size:clamp(52px,8.4vw,104px);font-weight:800;letter-spacing:-.035em;line-height:.92;font-variation-settings:"opsz" 96}
+.hero-statement{font:600 clamp(22px,2.4vw,30px)/1.25 var(--display);letter-spacing:-.01em;margin-top:28px;max-width:20ch;color:var(--ink)}
+.hero-bio{margin-top:20px;max-width:52ch;color:var(--ink-2)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.hero-links{display:flex;gap:18px;margin-top:28px;flex-wrap:wrap}
+.hero-links a{font-size:15px;color:var(--ink-2);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.hero-links a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.hero-links svg{width:18px;height:18px}
+
+/* Router figure */
+.router{background:var(--ink);color:var(--mist);border-radius:22px;padding:clamp(22px,3vw,34px);position:relative;overflow:hidden}
+.router-q{font:500 15px/1.4 var(--mono);background:var(--navy-2);border-radius:12px;padding:14px 16px;color:var(--white)}
+.router-q span{color:#9FB0CF}
+.router-track{position:relative;margin:22px 0 0;padding-left:30px}
+.router-track::before{content:"";position:absolute;left:9px;top:6px;bottom:28px;width:2px;background:#33456B}
+.router-pulse{position:absolute;left:3px;top:0;width:14px;height:14px;border-radius:50%;background:var(--marigold);box-shadow:0 0 0 6px rgba(227,163,58,.22);opacity:0}
+.stage{position:relative;padding:12px 0 18px}
+.stage::before{content:"";position:absolute;left:-26px;top:18px;width:10px;height:10px;border-radius:50%;border:2px solid #4D6290;background:var(--ink);transition:background .3s,border-color .3s}
+.stage h3{font:700 19px/1.2 var(--display);display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.stage h3 small{font:500 14px/1 var(--body);color:#9FB0CF;white-space:nowrap}
+.stage p{font-size:14.5px;color:#B8C4DA;margin-top:4px;max-width:44ch}
+.stage.is-hit::before{background:var(--marigold);border-color:var(--marigold);box-shadow:0 0 0 6px rgba(227,163,58,.22)}
+.stage.is-hit h3 small{color:var(--marigold)}
+.stage.dim{opacity:.55}
+.router-foot{border-top:1px solid #33456B;padding-top:18px;margin-top:4px;display:flex;align-items:baseline;gap:14px}
+.router-foot strong{font:800 44px/1 var(--display);color:var(--marigold);letter-spacing:-.02em}
+.router-foot span{font-size:14.5px;color:#C9D3E5;line-height:1.45}
+.router-cap{font-size:13.5px;color:var(--ink-3);margin-top:12px}
+.router-cap a{color:var(--ink-2)}
+
+/* Sections */
+section{scroll-margin-top:80px}
+.section{padding:clamp(64px,8vw,112px) 0;border-top:1px solid var(--line)}
+.section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:end;margin-bottom:48px}
+.section-head h2{font-size:clamp(36px,5vw,60px);font-weight:800;letter-spacing:-.03em}
+.section-head p{color:var(--ink-2);max-width:56ch}
+@media (max-width:860px){.section-head{grid-template-columns:1fr;gap:14px}}
+
+/* Featured project */
+.featured{display:grid;grid-template-columns:1.1fr 1fr;background:var(--white);border:1px solid var(--line);border-radius:24px;overflow:hidden;text-align:left;width:100%;padding:0;font:inherit;color:inherit;cursor:pointer;transition:border-color .2s, box-shadow .2s}
+.featured:hover{border-color:var(--ink);box-shadow:0 18px 40px -24px rgba(19,32,58,.35)}
+.featured-body{padding:clamp(26px,3.5vw,44px);display:flex;flex-direction:column;gap:18px}
+.featured h3{font-size:clamp(32px,3.6vw,46px);font-weight:800;letter-spacing:-.025em}
+.featured .pitch{font-size:18px;color:var(--ink-2);max-width:46ch}
+.featured-side{background:var(--marigold-soft);padding:clamp(26px,3.5vw,44px);display:flex;flex-direction:column;justify-content:space-between;gap:28px;border-left:1px solid var(--line)}
+.big-stat strong{display:block;font:800 clamp(64px,8vw,104px)/.9 var(--display);letter-spacing:-.04em;color:var(--ink)}
+.big-stat span{display:block;margin-top:10px;color:var(--marigold-ink);font-weight:500;max-width:30ch}
+.mini-flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px;font-weight:500}
+.mini-flow b{font-weight:500;background:var(--white);border:1px solid #EAD3A8;border-radius:8px;padding:6px 10px}
+.mini-flow i{width:14px;height:1.5px;background:var(--marigold-ink);display:inline-block}
+@media (max-width:860px){.featured{grid-template-columns:1fr}.featured-side{border-left:0;border-top:1px solid var(--line)}}
+
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--line-soft);color:var(--ink-2)}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.status.live{background:var(--live-soft);color:var(--live)}
+.status.building{background:var(--marigold-soft);color:var(--marigold-ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;font-weight:500;color:var(--ink-2);border:1px solid var(--line);padding:4px 10px;border-radius:7px;background:var(--white)}
+.open-hint{margin-top:auto;font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
+.open-hint svg{width:18px;height:18px;transition:transform .2s}
+.featured:hover .open-hint svg,.proj:hover .open-hint svg{transform:translateX(4px)}
+
+/* Project list */
+.proj-list{margin-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.proj{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:26px 26px 22px;text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:14px;transition:border-color .2s, box-shadow .2s;min-height:100%}
+.proj:hover{border-color:var(--ink);box-shadow:0 14px 32px -24px rgba(19,32,58,.4)}
+.proj-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.proj h3{font-size:26px;font-weight:700;letter-spacing:-.02em}
+.proj .pitch{color:var(--ink-2);font-size:16px}
+.proj .fact{display:flex;align-items:baseline;gap:10px;padding:12px 0;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.proj .fact strong{font:800 26px/1 var(--display);letter-spacing:-.02em;white-space:nowrap}
+.proj .fact span{font-size:14.5px;color:var(--ink-2);line-height:1.35}
+.proj:last-child:nth-child(odd){grid-column:1/-1}
+@media (max-width:760px){.proj-list{grid-template-columns:1fr}}
+
+.more-work{margin-top:56px;display:grid;grid-template-columns:200px 1fr;gap:24px}
+.more-work h3{font-size:20px;font-weight:700}
+.more-work ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.more-work li{display:grid;grid-template-columns:minmax(0,260px) 1fr auto;gap:20px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.more-work li:first-child{border-top:1px solid var(--line)}
+.more-work li b{font-weight:600}
+.more-work li span{color:var(--ink-2);font-size:15.5px}
+.more-work li a{font-size:14.5px;font-weight:600;white-space:nowrap}
+@media (max-width:860px){.more-work{grid-template-columns:1fr}.more-work li{grid-template-columns:1fr;gap:4px}}
+
+/* Skills */
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.skill-group{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:26px}
+.skill-group.wide{grid-column:1/-1;background:var(--ink);color:var(--mist);border-color:var(--ink)}
+.skill-group h3{font-size:22px;font-weight:700;margin-bottom:6px}
+.skill-group p{color:var(--ink-2);font-size:15.5px;margin-bottom:16px;max-width:60ch}
+.skill-group.wide p{color:#B8C4DA}
+.skill-group .chips{gap:8px}
+.skill-group.wide .chip{background:var(--navy-2);border-color:#33456B;color:var(--white);font-size:14px;padding:6px 12px}
+@media (max-width:760px){.skills{grid-template-columns:1fr}}
+
+/* About / education */
+.about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(28px,5vw,72px)}
+.about-copy p{font-size:19px;line-height:1.65;color:var(--ink);max-width:58ch}
+.about-copy p + p{margin-top:18px;color:var(--ink-2);font-size:17px}
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.timeline li{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.timeline .when{font-size:14px;color:var(--ink-3);font-weight:500}
+.timeline h3{font-size:20px;font-weight:700;margin:6px 0 4px}
+.timeline p{color:var(--ink-2);font-size:15.5px}
+@media (max-width:860px){.about-grid{grid-template-columns:1fr}}
+
+/* Resume */
+.resume{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(28px,5vw,64px);align-items:start}
+.resume-copy h2{font-size:clamp(36px,5vw,60px);font-weight:800;letter-spacing:-.03em}
+.resume-copy p{color:var(--ink-2);margin-top:16px;max-width:44ch}
+.resume-copy .hero-actions{margin-top:28px}
+.resume-sheet{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:0 30px 60px -40px rgba(19,32,58,.45);transform:rotate(1.2deg)}
+.resume-sheet a{display:block;border-radius:10px;overflow:hidden}
+.resume-sheet img{width:100%;height:auto;border:1px solid var(--line-soft);border-radius:10px}
+@media (max-width:860px){.resume{grid-template-columns:1fr}.resume-sheet{transform:none}}
+
+/* Contact */
+.contact{background:var(--ink);color:var(--mist);border-radius:28px;padding:clamp(36px,6vw,72px);display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end}
+.contact h2{font-size:clamp(36px,5vw,64px);font-weight:800;letter-spacing:-.03em;color:var(--white)}
+.contact p{color:#B8C4DA;margin-top:16px;max-width:46ch}
+.contact-mail{display:inline-block;margin-top:28px;font:700 clamp(20px,2.4vw,28px)/1.2 var(--display);color:var(--white);text-decoration:none;border-bottom:3px solid var(--marigold);padding-bottom:4px;word-break:break-all}
+.contact-mail:hover{color:var(--marigold)}
+.contact-links{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.contact-links a{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid #33456B;text-decoration:none;color:var(--white);font-weight:500}
+.contact-links a span{color:#9FB0CF;font-size:14.5px;font-weight:400}
+.contact-links a:hover span{color:var(--marigold)}
+@media (max-width:860px){.contact{grid-template-columns:1fr}}
+.site-foot{padding:36px 0 48px;color:var(--ink-3);font-size:14.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* Case study panel */
+.case{position:fixed;inset:0;z-index:50;display:none}
+.case.open{display:block}
+.case-backdrop{position:absolute;inset:0;background:rgba(19,32,58,.55);opacity:0;transition:opacity .3s}
+.case.open .case-backdrop{opacity:1}
+.case-panel:focus{outline:none}
+.case-panel{position:absolute;top:0;right:0;bottom:0;width:min(980px,100%);background:var(--mist);overflow-y:auto;overscroll-behavior:contain;transform:translateX(40px);opacity:0;transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .25s}
+.case.open .case-panel{transform:none;opacity:1}
+.case-bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px clamp(20px,4vw,48px);background:rgba(242,244,247,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.case-bar .crumb{font-size:14.5px;color:var(--ink-2)}
+.case-nav{display:flex;gap:8px}
+.icon-btn{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:var(--white);display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.icon-btn:hover{border-color:var(--ink)}
+.icon-btn svg{width:18px;height:18px}
+.case-head{background:var(--ink);color:var(--mist);padding:clamp(32px,5vw,56px) clamp(20px,4vw,48px)}
+.case-head h2{font-size:clamp(38px,6vw,68px);font-weight:800;letter-spacing:-.035em;color:var(--white);margin-top:18px}
+.case-head .pitch{font-size:clamp(18px,1.8vw,21px);color:#C9D3E5;margin-top:14px;max-width:52ch}
+.case-head .hero-actions{margin-top:28px}
+.case-head .btn-primary{background:var(--marigold);border-color:var(--marigold);color:var(--ink)}
+.case-head .btn-primary:hover{background:#EDB453}
+.case-head .btn-ghost{color:var(--white);border-color:#4D6290}
+.case-head .btn-ghost:hover{background:var(--navy-2)}
+.case-head .btn[aria-disabled="true"]{color:#8B9AB8;border-color:#33456B}
+.case-head .status{background:var(--navy-2);color:#C9D3E5}
+.case-head .status.live{color:#7FD3AA}
+.case-head .status.building{color:var(--marigold)}
+.case-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.case-stats div{background:var(--white);padding:22px clamp(20px,3vw,32px)}
+.case-stats strong{display:block;font:800 32px/1 var(--display);letter-spacing:-.02em}
+.case-stats span{display:block;font-size:14.5px;color:var(--ink-2);margin-top:8px;line-height:1.4}
+@media (max-width:760px){.case-stats{grid-template-columns:1fr}.case-stats div{display:flex;align-items:baseline;gap:14px;padding:16px 20px}.case-stats strong{font-size:26px;white-space:nowrap}.case-stats span{margin-top:0}}
+.case-body{padding:clamp(28px,4vw,48px) clamp(20px,4vw,48px) 72px;display:grid;gap:52px}
+.case-sec{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px}
+.case-sec > h3{font-size:22px;font-weight:700;letter-spacing:-.01em;padding-top:2px}
+.case-sec .prose p{max-width:66ch;color:var(--ink)}
+.case-sec .prose p + p{margin-top:14px}
+@media (max-width:760px){.case-sec{grid-template-columns:1fr;gap:12px}}
+.callout{margin-top:18px;background:var(--marigold-soft);border-left:4px solid var(--marigold);border-radius:0 12px 12px 0;padding:16px 20px;font-weight:500;max-width:66ch}
+
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:none}
+.flow li{position:relative;padding:0 0 22px 34px}
+.flow li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;border-radius:50%;background:var(--white);border:3px solid var(--ink)}
+.flow li::after{content:"";position:absolute;left:6px;top:24px;bottom:2px;width:2px;background:var(--line)}
+.flow li:last-child{padding-bottom:0}
+.flow li:last-child::after{display:none}
+.flow li:first-child::before{background:var(--marigold);border-color:var(--marigold)}
+.flow b{font:700 18px/1.3 var(--display);display:block}
+.flow span{display:block;color:var(--ink-2);font-size:15.5px;margin-top:2px;max-width:60ch}
+
+.decisions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.decisions div{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.decisions h4{font-size:17px;font-weight:700;margin-bottom:6px}
+.decisions p{font-size:15.5px;color:var(--ink-2)}
+@media (max-width:760px){.decisions{grid-template-columns:1fr}}
+
+.convo{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:grid;gap:10px;max-width:640px}
+.convo p{display:grid;grid-template-columns:72px 1fr;gap:12px;font-size:15.5px}
+.convo p b{font-weight:600;color:var(--ink-3)}
+.convo p.bot b{color:var(--marigold-ink)}
+pre.code{font:400 14px/1.6 var(--mono);background:var(--ink);color:#DCE4F2;padding:18px 20px;border-radius:14px;overflow-x:auto;margin:0;max-width:100%}
+.results{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.results li{padding-left:26px;position:relative;max-width:64ch}
+.results li::before{content:"";position:absolute;left:0;top:10px;width:12px;height:2px;background:var(--marigold)}
+.case-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:28px}
+.case-foot button{background:none;border:0;font:inherit;text-align:left;cursor:pointer;padding:6px 0;color:var(--ink)}
+.case-foot button small{display:block;color:var(--ink-3);font-size:14px}
+.case-foot button b{font:700 20px/1.3 var(--display)}
+.case-foot button:last-child{text-align:right;margin-left:auto}
+.case-foot button:hover b{text-decoration:underline;text-underline-offset:4px}
+body.locked{overflow:hidden}
+
+@media (max-width:980px){.hero-grid{grid-template-columns:1fr}.router{max-width:620px}}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important;scroll-behavior:auto !important}
+  .router-pulse{display:none}
+}
+</style>
 </head>
-
 <body>
-    <div class="container">
-        <div class="terminal">
-            <div class="terminal-header">
-                <div class="terminal-buttons">
-                    <div class="terminal-button close-button"></div>
-                    <div class="terminal-button minimize-button"></div>
-                    <div class="terminal-button maximize-button"></div>
-                </div>
-                <div class="terminal-title">akshatjain@Akshat's-MacBook-Air: personal-site</div>
-            </div>
-            <div class="terminal-body" id="terminal-body">
-                <div class="mobile-commands" id="mobile-commands">
-                    <span class="command-button" onclick="executeQuickCommand('help')">help</span>
-                    <span class="command-button" onclick="executeQuickCommand('about')">about</span>
-                    <!-- <span class="command-button" onclick="executeQuickCommand('experience')">experience</span> -->
-                    <span class="command-button" onclick="executeQuickCommand('projects')">projects</span>
-                    <span class="command-button" onclick="executeQuickCommand('skills')">skills</span>
-                    <span class="command-button" onclick="executeQuickCommand('contact')">contact</span>
-                    <span class="command-button" onclick="executeQuickCommand('social')">social</span>
-                </div>
-                <!-- Terminal content will be added by JavaScript -->
-            </div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head" id="top">
+  <div class="wrap head-row">
+    <a class="brand" href="#top" aria-label="Akshat Jain, back to top"><span class="brand-mark" aria-hidden="true"></span>Akshat Jain</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#resume">Resume</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-primary" href="resume.pdf" download="Akshat_Jain_Resume.pdf">Download resume</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="availability"><i aria-hidden="true"></i>Open to AI and ML engineering internships and roles</p>
+        <h1>Akshat<br>Jain</h1>
+        <p class="hero-statement">I build AI products that call the language model only when they need to.</p>
+        <p class="hero-bio">AI and Data Science undergraduate at CTAE Udaipur. I work on LLM agents, RAG, voice AI and NL2SQL, and I put caching, rules and validation in front of the model so the system is cheaper, faster and safe to run.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#work">See my projects</a>
+          <a class="btn btn-ghost" href="resume.pdf" download="Akshat_Jain_Resume.pdf">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+            Download resume
+          </a>
         </div>
+        <div class="hero-links">
+          <a href="https://github.com/akshatjain122004" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
+          <a href="https://linkedin.com/in/akshatjain122004" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a>
+          <a href="mailto:akshatjain122004@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>akshatjain122004@gmail.com</a>
+        </div>
+      </div>
+
+      <figure style="margin:0">
+        <div class="router" id="router" aria-label="How QueryLens answers a question: semantic cache, then its own compiler, then the LLM only as a fallback.">
+          <p class="router-q"><span>Question:</span> top 5 categories by revenue last month</p>
+          <div class="router-track">
+            <span class="router-pulse" id="pulse" aria-hidden="true"></span>
+            <div class="stage" data-stage="0">
+              <h3>Semantic cache <small>pgvector</small></h3>
+              <p>Matches questions it has already answered, with a guard so "top 5" never reuses the SQL for "top 10".</p>
+            </div>
+            <div class="stage" data-stage="1">
+              <h3>Own compiler <small>spaCy, templates</small></h3>
+              <p>Links words to tables and columns and builds the SQL with rules, no model needed.</p>
+            </div>
+            <div class="stage" data-stage="2">
+              <h3>LLM fallback <small>last resort</small></h3>
+              <p>Only for low-confidence questions. The answer is validated and cached so it is never asked twice.</p>
+            </div>
+          </div>
+          <div class="router-foot">
+            <strong>87%</strong>
+            <span>of 312 real questions were answered without calling the LLM.</span>
+          </div>
+        </div>
+        <figcaption class="router-cap">How <a href="#/work/querylens">QueryLens</a>, my hybrid NL2SQL engine, routes an example question. The same idea runs through my other projects.</figcaption>
+      </figure>
     </div>
+  </section>
 
-    <script>
-        // Make executeQuickCommand global for mobile buttons
-        function executeQuickCommand(cmd) {
-            const input = document.getElementById('terminal-input');
-            if (input) {
-                input.value = cmd;
-                const event = new KeyboardEvent('keydown', { key: 'Enter' });
-                input.dispatchEvent(event);
-            }
-        }
+  <!-- Work -->
+  <section class="section" id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Selected work</h2>
+        <p>Six projects, each written up as a case study: the problem, how I solved it, the architecture, and the technical decisions behind it. Open one to read it.</p>
+      </div>
+      <div id="featured-slot"></div>
+      <div class="proj-list" id="proj-list"></div>
 
-        document.addEventListener('DOMContentLoaded', function () {
-            const terminalBody = document.getElementById('terminal-body');
+      <div class="more-work">
+        <h3>Earlier projects</h3>
+        <ul>
+          <li><b>RAG documentation chatbot</b><span>Answers questions from technical PDFs with cited page numbers, built with LangChain, Qdrant and FastAPI.</span><a href="https://github.com/akshatjain122004/RAG_Chat_Bot" target="_blank" rel="noopener">GitHub</a></li>
+          <li><b>Movie recommender system</b><span>Content-based recommendations over 5,000 movies using TF-IDF vectors and cosine similarity.</span><a href="https://github.com/akshatjain122004/movieRecommenderSystem" target="_blank" rel="noopener">GitHub</a></li>
+          <li><b>Epilepsy seizure detection</b><span>A classifier that detects seizures from EEG signals.</span><a href="https://github.com/akshatjain122004/epileapsySeizureDetection" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-            // Command history functionality with localStorage persistence
-            let commandHistory = JSON.parse(localStorage.getItem('terminalHistory')) || [];
-            let historyIndex = commandHistory.length;
+  <!-- Skills -->
+  <section class="section" id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Technical skills</h2>
+        <p>The tools I use to take a project from a notebook to a deployed, tested service.</p>
+      </div>
+      <div class="skills">
+        <div class="skill-group wide">
+          <h3>Generative AI and LLMs</h3>
+          <p>Agents, retrieval, tool calling and voice pipelines, with the guardrails that make them safe to put in front of users.</p>
+          <div class="chips"><span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">RAG</span><span class="chip">Vector databases</span><span class="chip">Prompt engineering</span><span class="chip">Model Context Protocol (MCP)</span><span class="chip">Tool calling</span><span class="chip">Structured outputs</span><span class="chip">Voice agents</span><span class="chip">OpenAI API</span><span class="chip">Sarvam AI</span><span class="chip">Hugging Face</span></div>
+        </div>
+        <div class="skill-group">
+          <h3>Machine learning</h3>
+          <p>Classical ML and deep learning, from feature engineering to evaluation.</p>
+          <div class="chips"><span class="chip">Scikit-learn</span><span class="chip">TensorFlow</span><span class="chip">PyTorch</span><span class="chip">NumPy</span><span class="chip">Pandas</span><span class="chip">Matplotlib</span><span class="chip">spaCy</span></div>
+        </div>
+        <div class="skill-group">
+          <h3>Backend and data</h3>
+          <p>APIs and databases, including vector search and row-level security.</p>
+          <div class="chips"><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">pgvector</span><span class="chip">Qdrant</span><span class="chip">MongoDB</span><span class="chip">SQLAlchemy</span><span class="chip">Redis</span><span class="chip">Power BI</span><span class="chip">Excel (advanced)</span></div>
+        </div>
+        <div class="skill-group">
+          <h3>Languages</h3>
+          <p>Python for nearly everything, C++ for problem solving.</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">C++</span><span class="chip">SQL</span><span class="chip">JavaScript</span></div>
+        </div>
+        <div class="skill-group">
+          <h3>Engineering practice</h3>
+          <p>Shipping and testing, with CI gates for model quality.</p>
+          <div class="chips"><span class="chip">Git and GitHub</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span><span class="chip">pytest</span><span class="chip">Jupyter</span><span class="chip">Render</span><span class="chip">Vercel</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-            // ASCII Art for the banner
-            const asciiArt = `
-     _       _ 
-    / \     | |
-   / _ \ _  | |
-  / ___ \ |_| |
- /_/   \_\___/                                  
-`;
-            // Command aliases
-            const aliases = {
-                'bio': 'about',
-                // 'exp': 'experience',
-                'work': 'experience',
-                'portfolio': 'projects',
-                'tech': 'skills',
-                'email': 'contact',
-                'github': 'git',
-                'meet': 'connect',
-                'schedule': 'connect',
-                'cv': 'resume',
-                'cls': 'clear'
-            };
+  <!-- About -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>About me</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>I'm a third-year B.Tech student in Artificial Intelligence and Data Science at the College of Technology and Engineering, Udaipur. I like problems where an LLM is useful but can't be trusted on its own.</p>
+          <p>Most of my recent work targets real Indian users: a receptionist that understands Hinglish, a GST reconciliation tool for small CA firms, and an alumni network for my college. In each one the model handles messy language, and deterministic code handles the parts that have to be right, like money, bookings and database access.</p>
+          <p>I write tests for my projects, gate them in CI, and document my design decisions so other people can follow the work.</p>
+        </div>
+        <ol class="timeline">
+          <li>
+            <p class="when">2023 to 2027</p>
+            <h3>B.Tech, AI and Data Science Engineering</h3>
+            <p>College of Technology and Engineering, Udaipur. GPA 7.3. Coursework in data structures and algorithms, SQL, artificial intelligence, supervised learning and statistical modelling.</p>
+          </li>
+          <li>
+            <p class="when">Certification</p>
+            <h3>Supervised Machine Learning: Regression and Classification</h3>
+            <p>Andrew Ng, DeepLearning.AI and Stanford on Coursera.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
 
-            // Available commands
-            const commands = {
-                help: function () {
-                    return `<strong>Available Commands:</strong>
+  <!-- Resume -->
+  <section class="section" id="resume">
+    <div class="wrap resume">
+      <div class="resume-copy">
+        <h2>Resume</h2>
+        <p>A one-page summary of my skills, projects and education. Read it here or download the PDF.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="resume.pdf" download="Akshat_Jain_Resume.pdf">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+            Download PDF
+          </a>
+          <a class="btn btn-ghost" href="resume.pdf" target="_blank" rel="noopener">Open in a new tab</a>
+        </div>
+      </div>
+      <div class="resume-sheet">
+        <a href="resume.pdf" target="_blank" rel="noopener" aria-label="Open Akshat Jain's resume as a PDF">
+          <img src="resume-preview.webp" alt="First page of Akshat Jain's resume" loading="lazy" width="935" height="1210">
+        </a>
+      </div>
+    </div>
+  </section>
 
-  <span class="help-command">help</span>              Show this help message
-  <span class="help-command">about</span>             Learn about Akshat <span style="color: #666;">(alias: bio)</span>
-  <span class="help-command">projects</span>          View my portfolio projects <span style="color: #666;">(alias: portfolio)</span>
-  <span class="help-command">skills</span>            List my technical skills <span style="color: #666;">(alias: tech)</span>
-  <span class="help-command">contact</span>           Get my contact information <span style="color: #666;">(alias: email)</span>
-  <span class="help-command">social</span>            Show my social media links
-  <span class="help-command">git</span>               View my GitHub profile <span style="color: #666;">(alias: github)</span>
-  <span class="help-command">resume</span>            Download my resume <span style="color: #666;">(alias: cv)</span>
-  <span class="help-command">connect</span>           Schedule a meeting <span style="color: #666;">(alias: meet, schedule)</span>
-  <span class="help-command">history</span>           Show command history
-  <span class="help-command">clear</span>             Clear the terminal <span style="color: #666;">(alias: cls)</span>
-  <span class="help-command">banner</span>            Display the welcome banner
+  <!-- Contact -->
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <h2>Hiring for an AI or ML role?</h2>
+          <p>I'm looking for internships and full-time roles in AI engineering, ML and data science. Email is the fastest way to reach me.</p>
+          <a class="contact-mail" href="mailto:akshatjain122004@gmail.com">akshatjain122004@gmail.com</a>
+        </div>
+        <ul class="contact-links">
+          <li><a href="https://linkedin.com/in/akshatjain122004" target="_blank" rel="noopener">LinkedIn <span>in/akshatjain122004</span></a></li>
+          <li><a href="https://github.com/akshatjain122004" target="_blank" rel="noopener">GitHub <span>akshatjain122004</span></a></li>
+          <li><a href="https://x.com/akshatjain1204" target="_blank" rel="noopener">X <span>@akshatjain1204</span></a></li>
+          <li><a href="resume.pdf" download="Akshat_Jain_Resume.pdf">Resume <span>PDF, one page</span></a></li>
+        </ul>
+      </div>
+      <footer class="site-foot">
+        <span>© <span id="year">2026</span> Akshat Jain</span>
+        <a href="#top">Back to top</a>
+      </footer>
+    </div>
+  </section>
+</main>
 
-<strong>Standard Commands:</strong>
-  ls, pwd, whoami, date, echo
-
-<strong>Easter Eggs:</strong>
-  <span style="color: #ff69b4;">sudo, hack, matrix, coffee, rocket, upsidedown</span> 😉`;
-                },
-                //<span class="help-command">experience</span>        View my work experience <span style="color: #666;">(alias: exp, work)</span>
-                // <span class="help-command">now</span>               What I'm currently working on
-
-                about: function () {
-                    return `Hi, I'm Akshat Jain — a passionate Data Scientist and problem solver.
-
-Currently pursuing a B.Tech in Artificial Intelligence and Data Science at the College of Technology and Engineering, Udaipur (2023–2027). I focus on applying machine learning and data analysis techniques to solve real-world problems through hands-on projects.
-
-I have strong experience working with Python, NumPy, Pandas, and Scikit-learn, and solid foundations in Data Structures, SQL, and statistical modeling. My work includes building end-to-end ML systems such as a Movie Recommender System using TF-IDF and cosine similarity, and an Epilepsy Seizure Detection model using EEG data.
-
-Alongside machine learning, I enjoy implementing system-level logic and problem-solving solutions in C/C++, and building interactive, menu-driven applications. I am actively exploring open-source collaboration and continuously improving my engineering skills through projects and coursework.
-
-I believe in building technology that is practical, reliable, and driven by real data.`;
-                },
-
-                //                 experience: function() {
-                //                     return `<div class="project">
-                // <strong>Golang Developer Intern</strong> — Euro Technologies
-                // <span style="color: #666;">Aug 2025 - Nov 2025 | On-Site</span>
-                // • Worked on developing an IAM platform MVP
-                // • Developed backend using Go, Gin, Redis, enhancing authentication and scalability
-                // • Designed secure endpoints for full OIDC authentication flow and session lifecycle
-                // <div class="tags">
-                //     <span class="tag">Go</span>
-                //     <span class="tag">Gin</span>
-                //     <span class="tag">Redis</span>
-                //     <span class="tag">OIDC</span>
-                //     <span class="tag">IAM</span>
-                // </div>
-                // </div>
-
-                // <div class="project">
-                // <strong>Software Engineering Intern</strong> — EF Polymer Ltd.
-                // <span style="color: #666;">May 2024 - Jul 2025 | Hybrid (AgriTech startup valued at $70M+)</span>
-                // • Developed a Sales & Warehouse Management System tailored to agri supply chains
-                // • Implemented inventory tracking, analytics dashboards, and movement back-tracing
-                // • Achieved 40% reduction in manual entries and 20% fewer mis-products
-                // • Deployed system across multiple warehouses with successful production adoption
-                // <div class="tags">
-                //     <span class="tag">Zoho Creator</span>
-                //     <span class="tag">Deluge</span>
-                //     <span class="tag">Workflow Automation</span>
-                //     <span class="tag">Analytics</span>
-                // </div>
-                // </div>
-
-                // <div class="project">
-                // <strong>Open Source Contributor</strong> — Kubernetes (CNCF)
-                // <span style="color: #666;">Mar 2025 - Present | Remote</span>
-                // • Fixed bugs in driver provisioning, binary generation, and container networking (Minikube)
-                // • Enhanced GitHub Actions CI automation for image-testing reliability
-                // • Actively collaborating in PR reviews and RFC discussions
-                // <div class="tags">
-                //     <span class="tag">Kubernetes</span>
-                //     <span class="tag">Go</span>
-                //     <span class="tag">CI/CD</span>
-                //     <span class="tag">Open Source</span>
-                // </div>
-                // </div>`;
-                //                 },
-
-                projects: function () {
-                    return `<div class="project">
-
-
-<strong>RAG-Based Documentation Chatbot</strong>
-Built a Retrieval-Augmented Generation chatbot that answers questions from technical documentation by chunking source PDFs with LangChain’s RecursiveCharacterTextSplitter and indexing embeddings (OpenAI text-embedding-3-large) in a Qdrant vector database.
-<div class="tags">
-    <span class="tag">Python</span>
-    <span class="tag">LangChain</span>
-    <span class="tag">Qdrant</span>
-    <span class="tag">OpenAI API</span>
-    <span class="tag">FastAPI</span>
-</div>
-<a href="https://github.com/akshatjain122004/RAG_Chat_Bot" target="_blank" class="link">→ View on Chrome Web Store</a>
-</div>
-
-<div class="project">
-<strong>CLI Coding Agent</strong>
-Built an autonomous AI coding agent using Chain-of-Thought prompting that reasons through tasks via structured
-START → PLAN → TOOL → OBSERVE → OUTPUT steps before generating code or responses.<div class="tags">
-    <span class="tag">Python</span>
-    <span class="tag">OpenAI GPT-4o</span>
-    <span class="tag">Pydantic</span>
-    <span class="tag">Chain of Thought</span>
-    <span class="tag">Tool Calling</span>
-</div>
-<a href="https://github.com/akshatjain122004/CLI_Coding_Agent" target="_blank" class="link">→ View on Chrome Web Store</a>
+<!-- Case study panel -->
+<div class="case" id="case" aria-hidden="true">
+  <div class="case-backdrop" data-close></div>
+  <article class="case-panel" id="case-panel" role="dialog" aria-modal="true" aria-labelledby="case-title" tabindex="-1">
+    <div class="case-bar">
+      <span class="crumb" id="case-crumb">Case study</span>
+      <div class="case-nav">
+        <button class="icon-btn" id="case-prev" aria-label="Previous project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button class="icon-btn" id="case-next" aria-label="Next project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+        <button class="icon-btn" data-close aria-label="Close case study"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+    </div>
+    <div id="case-content"></div>
+  </article>
 </div>
 
-<div class="project">
-<strong>Movie Recommender System </strong>
-Built a Movie Recommender System that suggests personalized movies using TF-IDF vectorization and cosine similarity on movie metadata
-<div class="tags">
-    <span class="tag">Python</span>
-    <span class="tag">TF-IDF Vectorization</span>
-    <span class="tag">Numpy</span>
-    <span class="tag">Pandas</span>
-    <span class="tag">Jupyter</span>
-</div>
-<a href="https://github.com/akshatjain122004/movieRecommenderSystem" target="_blank" class="link">→ View on Chrome Web Store</a>
-</div>
-`;
-                },
-
-                skills: function () {
-                    return `<strong>GenAI & LLMs:</strong>
-<div class="tags">
-    <span class="tag">LangChain</span>
-    <span class="tag">LangGraph</span>
-    <span class="tag">RAG</span>
-    <span class="tag">VectorDB</span>
-    <span class="tag">Promt Engineering</span>
-    <span class="tag">API's</span>
-    <span class="tag">MCP</span>
-    <span class="tag">Voice Agents</span>
-</div>
-                    
-<strong>Languages:</strong>
-<div class="tags">
-    <span class="tag">Python</span>
-    <span class="tag">C++</span>
-    <span class="tag">SQL</span>
-</div>
-
-<strong>DataBase Tools:</strong>
-<div class="tags">
-    <span class="tag">PowerBI</span>
-    <span class="tag">Excel(Advanced)</span>
-    <span class="tag">PostgresSQL</span>
-    <span class="tag">MongoDB</span>
-    <span class="tag">Qdrant</span>
-</div>
-
-<strong>Libraries:</strong>
-<div class="tags">
-    <span class="tag">Numpy</span>
-    <span class="tag">Pandas</span>
-    <span class="tag">Matplotlib</span>
-    <span class="tag">Scikit Learn</span>
-    <span class="tag">Tensor Flow</span>
-</div>
-
-<strong>Supporting Tools:</strong>
-<div class="tags">
-    <span class="tag">FastAPI</span>
-    <span class="tag">Git</span>
-    <span class="tag">Docker</span>
-    <span class="tag">Hugging Face</span>
-    <span class="tag">Jupyter</span>
-    </div>`;
-                },
-
-                contact: function () {
-                    return `You can reach me at <a href="mailto:akshatjain122004@gmail.com" class="link">akshatjain122004@gmail.com</a>
-Phone: +91 7597355622
-
-Feel free to reach out for collaboration opportunities or just to say hello!`;
-                },
-
-                social: function () {
-                    return `GitHub: <a href="https://github.com/akshatjain122004" target="_blank" class="link">github.com/akshatjain122004</a>
-LinkedIn: <a href="https://linkedin.com/in/akshatjain122004" target="_blank" class="link">linkedin.com/in/akshatjain122004</a>
-Portfolio: <a href="https://akshatjain122004.github.io/akshat-portfolio/" target="_blank" class="link">akshatjain122004.github.io/akshat-portfolio/</a>
-Twitter: <a href="https://x.com/akshatjain1204" target="_blank" class="link">twitter.com/akshatjain1204</a>`;
-                },
-
-                git: function () {
-                    window.open("https://github.com/akshatjain122004", "_blank");
-                    return '<span class="success">✓ Opening GitHub profile in new tab...</span>';
-                },
-
-                connect: function () {
-                    window.open("https://calendly.com/akshatjain122004/30min", "_blank");
-                    return '<span class="success">✓ Opening Calendly to schedule a meeting...</span>';
-                },
-
-                resume: function () {
-                    window.open("resume.pdf", "_blank");
-                    return '<span class="success">✓ Opening resume in new tab...</span>';
-                },
-
-                //                 now: function() {
-                //                     return `<strong>Currently Working On:</strong>
-                // • Contributing to Kubernetes (Minikube) - fixing bugs in driver provisioning, binary generation, and container networking
-                // • Enhancing GitHub Actions CI automation for image-testing reliability
-                // • Actively participating in PR reviews and RFC discussions in CNCF community
-                // • Exploring advanced Go patterns and microservices architecture
-                // • Building projects with IAM, OIDC authentication flows, and distributed systems
-
-                // <strong>Recent Achievements:</strong>
-                // • WorldQuant IQC Stage 1 – 2nd Prize ($1,000): Ranked 98 globally in quantitative finance competition
-                // • 5,000+ active users on Savely Chrome Extension
-
-                // <span style="color: #666;">Last updated: November 2025</span>`;
-                //                 },
-
-                history: function () {
-                    if (commandHistory.length === 0) {
-                        return 'No commands in history yet.';
-                    }
-                    return commandHistory.map((cmd, idx) => `${idx + 1}  ${cmd}`).join('\n');
-                },
-
-                sudo: function () {
-                    const currentInput = document.getElementById('terminal-input');
-                    if (currentInput) {
-                        currentInput.disabled = true;
-                    }
-
-                    setTimeout(() => {
-                        const lines = [
-                            '[sudo] password for akshatjain: ',
-                            'Sorry, try again.',
-                            '[sudo] password for akshatjain: ',
-                            'Sorry, try again.',
-                            '[sudo] password for akshatjain: ',
-                            'sudo: 3 incorrect password attempts',
-                            '',
-                            '<span class="easter-egg">Nice try! 😄 You\'re already root here. No password needed.</span>'
-                        ];
-                        lines.forEach((line, index) => {
-                            setTimeout(() => {
-                                addOutput(line);
-                                if (index === lines.length - 1) {
-                                    createNewLine();
-                                }
-                            }, index * 400);
-                        });
-                    }, 100);
-                    return '';
-                },
-
-                hack: function () {
-                    const currentInput = document.getElementById('terminal-input');
-                    if (currentInput) {
-                        currentInput.disabled = true;
-                    }
-
-                    setTimeout(() => {
-                        addOutput('<span style="color: #00ff00;">Initializing hack sequence...</span>');
-                        setTimeout(() => {
-                            addOutput('<span style="color: #00ff00;">Bypassing firewall...</span>');
-                        }, 500);
-                        setTimeout(() => {
-                            addOutput('<span style="color: #00ff00;">Cracking encryption...</span>');
-                        }, 1000);
-                        setTimeout(() => {
-                            addOutput('<div class="progress-bar"></div>');
-                        }, 1500);
-                        setTimeout(() => {
-                            addOutput('<span class="easter-egg glitch">ACCESS GRANTED ✓</span>');
-                        }, 3500);
-                        setTimeout(() => {
-                            addOutput('<span class="easter-egg">Just kidding! 😎 I don\'t condone actual hacking.</span>');
-                            createNewLine();
-                        }, 4000);
-                    }, 100);
-                    return '';
-                },
-
-                matrix: function () {
-                    const currentInput = document.getElementById('terminal-input');
-                    if (currentInput) {
-                        currentInput.disabled = true;
-                    }
-
-                    // Create matrix rain effect
-                    const matrixDiv = document.createElement('div');
-                    matrixDiv.className = 'matrix-rain';
-                    document.body.appendChild(matrixDiv);
-
-                    const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
-                    for (let i = 0; i < 50; i++) {
-                        setTimeout(() => {
-                            const column = document.createElement('div');
-                            column.className = 'matrix-column';
-                            column.style.left = Math.random() * 100 + '%';
-                            let text = '';
-                            for (let j = 0; j < 20; j++) {
-                                text += chars[Math.floor(Math.random() * chars.length)] + '<br>';
-                            }
-                            column.innerHTML = text;
-                            matrixDiv.appendChild(column);
-
-                            setTimeout(() => {
-                                column.remove();
-                                if (matrixDiv.children.length === 0) {
-                                    matrixDiv.remove();
-                                }
-                            }, 3000);
-                        }, i * 60);
-                    }
-
-                    setTimeout(() => {
-                        addOutput('<span class="easter-egg" style="color: #00ff00; text-shadow: 0 0 10px #00ff00;">Wake up, Neo... 🕶️</span>');
-                        setTimeout(() => {
-                            addOutput('<span class="easter-egg" style="color: #00ff00;">The Matrix has you...</span>');
-                        }, 1000);
-                        setTimeout(() => {
-                            addOutput('<span class="easter-egg" style="color: #00ff00;">Follow the white rabbit. 🐰</span>');
-                            createNewLine();
-                        }, 2000);
-                    }, 500);
-
-                    return '';
-                },
-
-                coffee: function () {
-                    const currentInput = document.getElementById('terminal-input');
-                    if (currentInput) {
-                        currentInput.disabled = true;
-                    }
-
-                    setTimeout(() => {
-                        addOutput('<span class="coffee-animation">☕ Brewing coffee...</span>');
-                        setTimeout(() => {
-                            addOutput(`<span class="easter-egg" style="color: #d2691e;">
-      ) )  (
-     ( (   ) )
-      ) )  ( (
-    __________)_
-   |          _  |
-   |  ☕     |_| |
-   |____________|
-   
-<span style="color: var(--accent-color);">Coffee ready! ☕</span>
-<span style="color: #a0a0a0;">[ Caffeine levels: ████████░░ 80% ]</span>
-Stay caffeinated and keep coding! 💻</span>`);
-                        }, 1000);
-                        setTimeout(() => {
-                            addOutput('<span style="color: #666;">*sip* Ahhh... 😌</span>');
-                            createNewLine();
-                        }, 2500);
-                    }, 100);
-                    return '';
-                },
-
-                rocket: function () {
-                    const currentInput = document.getElementById('terminal-input');
-                    if (currentInput) {
-                        currentInput.disabled = true;
-                    }
-
-                    setTimeout(() => {
-                        const frames = [
-                            '      |\n      |\n     / \\\n    | * |\n   |* * *|\n  |* * * *|\n  |_______|',
-                            '       |\n       |\n      / \\\n     | * |\n    |* * *|\n   |* * * *|\n   |_______|',
-                            '        |\n        |\n       / \\\n      | * |\n     |* * *|\n    |* * * *|\n    |_______|',
-                            '         \n         |\n        / \\\n       | * |\n      |* * *|\n     |* * * *|\n     |_______|',
-                        ];
-                        addOutput('<span class="easter-egg">🚀 Launching...</span>');
-                        frames.forEach((frame, index) => {
-                            setTimeout(() => {
-                                addOutput(`<pre style="color: #ff6b6b;">${frame}</pre>`);
-                            }, index * 300);
-                        });
-                        setTimeout(() => {
-                            addOutput('<span class="easter-egg">🌟 To infinity and beyond! 🌌</span>');
-                            createNewLine();
-                        }, frames.length * 300 + 500);
-                    }, 100);
-                    return '';
-                },
-
-                upsidedown: function () {
-                    const currentInput = document.getElementById('terminal-input');
-                    if (currentInput) {
-                        currentInput.disabled = true;
-                    }
-
-                    setTimeout(() => {
-                        // Create crack effect
-                        const crackDiv = document.createElement('div');
-                        crackDiv.className = 'crack';
-                        document.body.appendChild(crackDiv);
-
-                        // Create Stranger Things text
-                        const stText = document.createElement('div');
-                        stText.className = 'stranger-text';
-                        stText.textContent = 'WELCOME TO THE UPSIDE DOWN';
-                        document.body.appendChild(stText);
-
-                        // Add flicker and flip to body
-                        const container = document.querySelector('.container');
-                        if (container) {
-                            container.classList.add('upside-down');
-                        }
-
-                        // Terminal messages
-                        addOutput('<span style="color: #ff0000; text-shadow: 0 0 5px #ff0000;">⚠ DIMENSIONAL BREACH DETECTED ⚠</span>');
-
-                        setTimeout(() => {
-                            addOutput('<span style="color: #ff0000;">Reality is fragmenting...</span>');
-                        }, 1000);
-
-                        setTimeout(() => {
-                            addOutput('<span style="color: #8b0000;">The lights are flickering...</span>');
-                        }, 2000);
-
-                        setTimeout(() => {
-                            addOutput('<span style="color: #ff4444;">RUN.</span>');
-                        }, 3000);
-
-                        // Remove effects and create new line after 6 seconds
-                        setTimeout(() => {
-                            crackDiv.remove();
-                            stText.remove();
-                            if (container) {
-                                container.classList.remove('upside-down');
-                            }
-                            addOutput('<span class="easter-egg">You\'ve escaped the Upside Down... for now. 🎃</span>');
-                            createNewLine();
-                        }, 6000);
-                    }, 100);
-
-                    return '';
-                },
-
-                clear: function () {
-                    terminalBody.innerHTML = '';
-                    const mobileCommands = document.getElementById('mobile-commands');
-                    if (mobileCommands) {
-                        terminalBody.appendChild(mobileCommands);
-                    }
-                    return '';
-                },
-
-                banner: function () {
-                    return `<pre class="ascii-art">${asciiArt}</pre>
-Welcome to Akshat Jain's Terminal. Type <span style="color: var(--accent-color)">help</span> to see available commands.`;
-                },
-
-                ls: function () {
-                    return `about.txt  projects.md  skills.json  contact.md  resume.pdf  secrets/`;
-                },
-
-                pwd: function () {
-                    return `/Users/akshatjain/personal-site`;
-                },
-
-                whoami: function () {
-                    return `akshatjain`;
-                },
-
-                date: function () {
-                    return new Date().toString();
-                },
-
-                echo: function (args) {
-                    return args.join(' ');
-                }
-            };
-
-            // Simple Levenshtein distance for command suggestions
-            function levenshteinDistance(a, b) {
-                const matrix = [];
-                for (let i = 0; i <= b.length; i++) {
-                    matrix[i] = [i];
-                }
-                for (let j = 0; j <= a.length; j++) {
-                    matrix[0][j] = j;
-                }
-                for (let i = 1; i <= b.length; i++) {
-                    for (let j = 1; j <= a.length; j++) {
-                        if (b.charAt(i - 1) === a.charAt(j - 1)) {
-                            matrix[i][j] = matrix[i - 1][j - 1];
-                        } else {
-                            matrix[i][j] = Math.min(
-                                matrix[i - 1][j - 1] + 1,
-                                matrix[i][j - 1] + 1,
-                                matrix[i - 1][j] + 1
-                            );
-                        }
-                    }
-                }
-                return matrix[b.length][a.length];
-            }
-
-            // Process the command input
-            function processCommand(input) {
-                const inputTrimmed = input.trim();
-                if (!inputTrimmed) return '';
-
-                // Add to command history and save to localStorage
-                commandHistory.push(inputTrimmed);
-                historyIndex = commandHistory.length;
-                localStorage.setItem('terminalHistory', JSON.stringify(commandHistory.slice(-50))); // Keep last 50
-
-                // Parse command and arguments
-                const args = inputTrimmed.split(' ');
-                let command = args[0].toLowerCase();
-                const commandArgs = args.slice(1);
-
-                // Check for aliases
-                if (command in aliases) {
-                    command = aliases[command];
-                }
-
-                // Execute command if it exists
-                if (command in commands) {
-                    if (typeof commands[command] === 'function') {
-                        if (commandArgs.length > 0 && command === 'echo') {
-                            return commands[command](commandArgs);
-                        } else {
-                            return commands[command]();
-                        }
-                    }
-                    return commands[command];
-                } else {
-                    // Suggest similar commands
-                    const suggestions = Object.keys(commands).filter(cmd =>
-                        cmd.startsWith(command.substring(0, 2)) ||
-                        levenshteinDistance(command, cmd) <= 2
-                    );
-
-                    let response = `Command not found: ${command}.`;
-                    if (suggestions.length > 0) {
-                        response += `\n\nDid you mean: ${suggestions.slice(0, 3).join(', ')}?`;
-                    }
-                    response += `\n\nType 'help' for available commands.`;
-                    return response;
-                }
-            }
-
-            // Create a new line in the terminal
-            function createNewLine(withInput = true) {
-                const inputLine = document.createElement('div');
-                inputLine.className = 'input-line';
-                inputLine.innerHTML = `<span class="prompt">akshatjain@Akshat's-MacBook-Air</span><span class="path">personal-site %</span>&nbsp;`;
-
-                if (withInput) {
-                    const input = document.createElement('input');
-                    input.type = 'text';
-                    input.id = 'terminal-input';
-                    input.autocomplete = 'off';
-                    input.spellcheck = false;
-                    inputLine.appendChild(input);
-
-                    terminalBody.appendChild(inputLine);
-                    input.focus();
-
-                    // Transfer event listeners to the new input
-                    setupInputListeners(input);
-                }
-
-                return inputLine;
-            }
-
-            // Add command output to terminal
-            function addOutput(content, isCommand = false) {
-                const outputLine = document.createElement('div');
-                outputLine.className = 'output-line';
-
-                if (isCommand) {
-                    outputLine.innerHTML = `<span class="prompt">akshatjain@Akshat's-MacBook-Air</span><span class="path">personal-site %</span> ${content}`;
-                } else {
-                    outputLine.innerHTML = content;
-                }
-
-                terminalBody.appendChild(outputLine);
-                terminalBody.scrollTop = terminalBody.scrollHeight;
-            }
-
-            // Show autocomplete suggestions
-            function showAutocompleteSuggestions(partial) {
-                const hintElement = document.getElementById('autocomplete-hint');
-                if (hintElement) {
-                    hintElement.remove();
-                }
-
-                if (!partial) return;
-
-                const matches = Object.keys(commands)
-                    .concat(Object.keys(aliases))
-                    .filter(cmd => cmd.startsWith(partial.toLowerCase()) && cmd !== partial.toLowerCase());
-
-                if (matches.length > 0) {
-                    const hint = document.createElement('div');
-                    hint.id = 'autocomplete-hint';
-                    hint.className = 'autocomplete-hint';
-                    hint.textContent = `💡 ${matches.slice(0, 5).join(', ')}`;
-                    terminalBody.appendChild(hint);
-                    terminalBody.scrollTop = terminalBody.scrollHeight;
-                }
-            }
-
-            // Setup event listeners for the input field
-            function setupInputListeners(input) {
-                input.addEventListener('keydown', function (e) {
-                    if (e.key === 'Enter') {
-                        e.preventDefault();
-                        const command = input.value;
-
-                        // Remove autocomplete hint
-                        const hintElement = document.getElementById('autocomplete-hint');
-                        if (hintElement) {
-                            hintElement.remove();
-                        }
-
-                        // Get the parent line and convert to static
-                        const inputLine = input.parentElement;
-                        const staticLine = document.createElement('div');
-                        staticLine.className = 'output-line';
-                        staticLine.innerHTML = `<span class="prompt">akshatjain@Akshat's-MacBook-Air</span><span class="path">personal-site %</span> ${command}`;
-
-                        // Replace the input line with static line
-                        inputLine.parentElement.replaceChild(staticLine, inputLine);
-
-                        // Process the command and display output
-                        const output = processCommand(command);
-                        if (output) {
-                            addOutput(output);
-                        }
-
-                        // Create a new input line
-                        createNewLine();
-                    } else if (e.key === 'ArrowUp') {
-                        e.preventDefault();
-                        if (historyIndex > 0) {
-                            historyIndex--;
-                            input.value = commandHistory[historyIndex];
-                        }
-                    } else if (e.key === 'ArrowDown') {
-                        e.preventDefault();
-                        if (historyIndex < commandHistory.length - 1) {
-                            historyIndex++;
-                            input.value = commandHistory[historyIndex];
-                        } else {
-                            historyIndex = commandHistory.length;
-                            input.value = '';
-                        }
-                    } else if (e.key === 'Tab') {
-                        e.preventDefault();
-                        // Tab completion with hints
-                        const partial = input.value.toLowerCase();
-                        if (partial) {
-                            const allCommands = Object.keys(commands).concat(Object.keys(aliases));
-                            const matches = allCommands.filter(cmd => cmd.startsWith(partial));
-                            if (matches.length === 1) {
-                                input.value = matches[0];
-                            } else if (matches.length > 1) {
-                                showAutocompleteSuggestions(partial);
-                            }
-                        }
-                    } else if (e.key === 'Escape') {
-                        // Clear input on Escape
-                        input.value = '';
-                        const hintElement = document.getElementById('autocomplete-hint');
-                        if (hintElement) {
-                            hintElement.remove();
-                        }
-                    }
-                });
-            }
-
-            // Initialize terminal with banner and first prompt
-            function initializeTerminal() {
-                // Add banner first
-                addOutput(commands.banner());
-
-                // Show welcome tip for first-time visitors
-                if (!localStorage.getItem('visitedBefore')) {
-                    setTimeout(() => {
-                        addOutput('<span style="color: var(--path-color);">💡 Tip: Type "help" to see all available commands, or try tab completion!</span>');
-                        localStorage.setItem('visitedBefore', 'true');
-                    }, 500);
-                }
-
-                // Then add the first input line
-                createNewLine();
-            }
-
-            // Auto-focus the input field when clicking on the terminal
-            terminalBody.addEventListener('click', function () {
-                const currentInput = document.getElementById('terminal-input');
-                if (currentInput) {
-                    currentInput.focus();
-                }
-            });
-
-            // Initialize the terminal when page loads
-            initializeTerminal();
-        });
-    </script>
+<script>
+/* ------------------------------------------------------------------
+   PROJECT DATA: edit this list to update the portfolio.
+   live: URL string, or null if the project isn't deployed yet.
+   github: URL string; set githubNote instead if the repo is private.
+------------------------------------------------------------------- */
+const PROJECTS = [
+  {
+    id: "querylens",
+    title: "QueryLens",
+    subtitle: "Hybrid natural-language-to-SQL engine",
+    pitch: "Ask an e-commerce database questions in plain English and get the SQL and the results. Most questions are answered without an LLM.",
+    status: "live", statusText: "Live",
+    stack: ["Python","FastAPI","LangGraph","spaCy","pgvector","Neon Postgres","sqlglot","OpenAI","Docker"],
+    fact: { value: "87%", label: "of real questions answered without the LLM" },
+    stats: [
+      { value: "87%", label: "of 312 logged questions answered without the LLM" },
+      { value: "100%", label: "of 48 probe questions bypass the LLM, with correct tables" },
+      { value: "~600", label: "offline unit tests, plus a CI quality gate" },
+      { value: "$0.00017", label: "cost of an LLM fallback with gpt-4o-mini" }
+    ],
+    problem: [
+      "People who need numbers from a database usually can't write SQL, so they wait for an analyst. The common shortcut is to send every question to an LLM, but that adds cost and latency to every query, and the model can write SQL that is wrong or unsafe to run on a production database.",
+      "I wanted an NL2SQL system that treats the LLM as the last resort: it should answer common questions with cheap, predictable methods, and never run a query that could change or leak data."
+    ],
+    solution: [
+      "QueryLens routes each question through three tiers. A semantic cache answers questions it has seen before. If it misses, my own compiler, built with spaCy, a schema linker and an intent classifier, turns the question into SQL from templates or an intermediate representation. Only when the compiler's confidence is below 0.75 does the question go to gpt-4o-mini.",
+      "Whatever produced the SQL, it must pass the same validators before it runs on a read-only database role. Every successful LLM answer is cached, so the same question never reaches the LLM twice."
+    ],
+    callout: "The LLM is a fallback, not the engine. Each answer it gives also teaches the cache.",
+    flow: [
+      { t: "Question in plain English", d: "Normalised, spell-checked and tokenised with spaCy." },
+      { t: "Semantic cache", d: "fastembed embeddings (384-d) compared in pgvector. A hit needs similarity ≥ 0.92 and the same literals: numbers, statuses, categories and dates." },
+      { t: "Own compiler", d: "Schema linker (synonyms, then RapidFuzz), intent classifier and entity extractor produce SQL from templates or an IR. Joins are found by shortest path in a schema graph." },
+      { t: "LLM fallback", d: "Low-confidence questions get a schema-aware prompt to gpt-4o-mini. Answers go to a review queue and the cache." },
+      { t: "Validators", d: "Syntax check, sqlglot AST guard and a table and column whitelist." },
+      { t: "Read-only Postgres", d: "Runs in a READ ONLY transaction with a 10 s timeout and a 1,000-row cap." }
+    ],
+    decisions: [
+      { h: "A literal guard on the cache", p: "Similar questions can need different SQL. The cache only reuses an answer when numbers, status and category values, date phrases and highest-versus-lowest all match." },
+      { h: "Defence in depth for SQL", p: "The AST guard allows a single SELECT or UNION, no DML, DDL or INTO and no dangerous functions. The database role is read-only as well, so a bad query fails twice." },
+      { h: "Small enough for a free tier", p: "The intent model (TF-IDF and logistic regression) runs with numpy only, and embeddings use ONNX through fastembed, with no PyTorch in the container." },
+      { h: "Quality gated in CI", p: "The build fails if the LLM bypass rate drops below 80% or table accuracy below 90% on the probe set." }
+    ],
+    results: [
+      "About 87% of 312 real questions answered without the LLM: 60% from the cache and 20% from the compiler.",
+      "All 48 probe questions answered without an LLM call, with the correct tables.",
+      "Deployed on Render from main with Docker; /metrics reports cache hit rate, bypass rate and latency."
+    ],
+    live: "https://hybrid-nl2sql.onrender.com",
+    liveNote: "Free tier: the first request after 15 idle minutes can take up to a minute.",
+    github: "https://github.com/akshatjain122004/Hybrid_NLP2SQL"
+  },
+  {
+    id: "hinglish-receptionist",
+    title: "Hinglish Voice Receptionist",
+    subtitle: "AI phone receptionist for small businesses",
+    pitch: "Answers a clinic's phone in Hindi, English or Hinglish, books appointments, and sends a WhatsApp confirmation.",
+    status: "building", statusText: "In development",
+    stack: ["Python","Pipecat","Sarvam AI","FastAPI","Chroma","WhatsApp API","Google Calendar","Streamlit"],
+    fact: { value: "2", label: "languages, Hindi and English, even mixed mid-sentence" },
+    stats: [
+      { value: "Hinglish", label: "Understands callers who mix Hindi and English" },
+      { value: "Tools", label: "are the only source of slots, prices and timings" },
+      { value: "4", label: "booking actions: check, book, cancel, reschedule" }
+    ],
+    problem: [
+      "Small clinics, salons and coaching centres in India lose customers to missed calls, because the one person at the front desk is also handling walk-ins.",
+      "Most voice bots struggle here: they don't handle Indian accents well, they break when a caller switches between Hindi and English, and an LLM on its own will confidently make up a free slot or a fee."
+    ],
+    solution: [
+      "I built a streaming voice pipeline that listens, thinks and speaks. Silero VAD detects when the caller stops talking, Sarvam's speech-to-text transcribes Hinglish, and an LLM agent decides what to do. It can only act through tools: check slots, book, cancel, reschedule, answer an FAQ, or hand over to a human.",
+      "The reply streams sentence by sentence to Sarvam's Bulbul text-to-speech. After a booking, the appointment syncs to Google Calendar and a WhatsApp confirmation goes out in the background."
+    ],
+    callout: "Slots, prices and timings only come from tools and the clinic's own data, never from the model's imagination.",
+    flow: [
+      { t: "Phone call", d: "Twilio for the demo, Plivo or Exotel for an Indian number, streamed into a Pipecat pipeline." },
+      { t: "Listen", d: "Silero voice activity detection and Sarvam speech-to-text." },
+      { t: "Think", d: "An LLM agent with tools for slots and bookings (SQLite ⇄ Google Calendar), FAQs (Chroma RAG) and human handoff." },
+      { t: "Speak", d: "Sentence-by-sentence streaming to Sarvam Bulbul TTS, with barge-in so the caller can interrupt." },
+      { t: "Follow up", d: "WhatsApp Cloud API confirmation and reminders; calls and transcripts logged to an owner dashboard." }
+    ],
+    decisions: [
+      { h: "Grounded FAQ answers", p: "FAQs come from the business's own notes through retrieval. When nothing matches, it says it will confirm with staff instead of guessing." },
+      { h: "Booking safety", p: "Double-booking protection, and times blocked by hand in Google Calendar are respected." },
+      { h: "Feels like a real call", p: "Barge-in, silence handling and short filler phrases while a slow lookup runs keep the conversation natural." },
+      { h: "Tested in Hinglish", p: "pytest with respx mocks for external APIs, plus golden Hinglish conversations as evaluations." }
+    ],
+    convo: [
+      ["Caller","Hello, kal shaam ko cleaning ka slot milega?"],
+      ["Bot","Haan ji! Kal saade paanch aur chhe baje slot free hai. Kaunsa book karoon?"],
+      ["Caller","Saade paanch theek hai."],
+      ["Bot","Aapka naam bata dijiye?"],
+      ["Caller","Ravi."],
+      ["Bot","Ravi ji, kal saade paanch baje cleaning book ho gayi. WhatsApp par confirmation bhej diya hai."]
+    ],
+    results: [
+      "End-to-end pipeline from phone audio to booking to WhatsApp confirmation.",
+      "Streamlit dashboard showing appointments, call transcripts, unanswered questions and stats.",
+      "Runs with Docker Compose behind a Cloudflare Tunnel."
+    ],
+    live: null,
+    github: "https://github.com/akshatjain122004/hinglish-voice-receptionists-"
+  },
+  {
+    id: "mcp-toolkit",
+    title: "MCP Server Toolkit",
+    subtitle: "Secure Model Context Protocol servers",
+    pitch: "Gives AI assistants like Claude safe, read-only access to databases, GitHub and documentation.",
+    status: "done", statusText: "Complete",
+    stack: ["Python","MCP SDK","Pydantic","SQLite","GitHub API","Vector search","pytest","GitHub Actions"],
+    fact: { value: "8", label: "tools across 3 servers, every one read-only" },
+    stats: [
+      { value: "3", label: "MCP servers: SQL Explorer, GitHub Analyzer, Docs RAG" },
+      { value: "8", label: "tools, all read-only, validated and rate-limited" },
+      { value: "3", label: "test layers: unit, protocol and end to end" }
+    ],
+    problem: [
+      "LLMs can't see your databases, repositories or documentation. The usual fix is custom integration code for every app and every data source.",
+      "Giving a model direct access is also risky. The model chooses the tool inputs, and a model can be tricked, for example by prompt injection hidden in the data it reads."
+    ],
+    solution: [
+      "I built three servers on the Model Context Protocol, an open standard, so any MCP client (Claude Desktop, Claude Code, Cursor and others) can discover and use them. SQL Explorer queries whitelisted SQLite databases, GitHub Analyzer summarises repositories, issues and commits, and Docs RAG does semantic search over documentation with sources.",
+      "The model does the thinking: which tool to call and what SQL to write. The server does the safe execution and returns a small JSON result."
+    ],
+    callout: "Every input from the model is treated as untrusted.",
+    flow: [
+      { t: "You ask a question", d: "For example: which city has the most customers?" },
+      { t: "MCP client", d: "Claude Desktop starts each server and lists its tools and their descriptions." },
+      { t: "Model picks a tool", d: "list_tables, describe_table, run_readonly_query, get_repo_summary, search_docs and others." },
+      { t: "Server validates", d: "Pydantic constraints on every argument, a per-tool rate limiter, SELECT-only checks." },
+      { t: "Read-only data source", d: "SQLite opened with mode=ro, a least-privilege GitHub token, or the docs index." },
+      { t: "Trimmed JSON back", d: "The model loops through tool calls until it can answer." }
+    ],
+    decisions: [
+      { h: "Two layers against destructive SQL", p: "SELECT-only validation, and the SQLite connection itself is read-only, so DROP or stacked statements fail either way." },
+      { h: "Prompt injection can't do harm", p: "All tools are read-only. Fetched data is returned, never executed, so a tricked model has nothing dangerous to call." },
+      { h: "No leaks in errors", p: "Short error messages with no stack traces or file paths. Every tool call is logged with its arguments and duration." },
+      { h: "Remote mode", p: "Runs over HTTP as well as stdio, with an API key required. Resources expose each schema, and prompt templates cover common reports." }
+    ],
+    results: [
+      "Works in Claude Desktop with natural questions across three databases, GitHub and docs.",
+      "Unit tests include attack queries such as DROP TABLE and stacked statements; protocol tests start each server through the MCP SDK client.",
+      "Tests run on every push with GitHub Actions; GitHub API calls are mocked so tests never touch the network."
+    ],
+    live: null,
+    github: "https://github.com/akshatjain122004/MCP_Server_Toolkit"
+  },
+  {
+    id: "gst-recon",
+    title: "GST Reconciliation Agent",
+    subtitle: "GSTR-2B reconciliation for small CA firms",
+    pitch: "Matches a client's purchase register against GSTR-2B and shows CA staff only the exceptions.",
+    status: "building", statusText: "In development",
+    stack: ["Python","FastAPI","PostgreSQL","SQLAlchemy","Alembic","Redis","pandas","RapidFuzz","Docker"],
+    fact: { value: "0", label: "tax calculations handed to the LLM" },
+    stats: [
+      { value: "RLS", label: "Postgres row-level security isolates each CA firm's data" },
+      { value: "Decimal", label: "exact money math in Python, never floats or the LLM" },
+      { value: "CI", label: "synthetic test suite runs on every push" }
+    ],
+    problem: [
+      "Every month, staff at small CA firms in India check each client's purchase register against GSTR-2B, the government's statement of what suppliers have filed. They do it line by line in Excel, looking for missing invoices and amounts that don't match.",
+      "It is slow and easy to get wrong, and a missed mismatch can mean the client can't claim input tax credit."
+    ],
+    solution: [
+      "The agent imports both files, matches invoices with a deterministic engine that tolerates messy invoice numbers, and shows staff only the exceptions to review. Later phases add invoice photo extraction, a WhatsApp inbox, follow-up messages to suppliers who haven't filed, and a Tally export.",
+      "It is multi-tenant from the start: several CA firms can use one deployment without any chance of seeing each other's clients."
+    ],
+    callout: "Money logic lives in code, never in the LLM. The model only handles messy inputs like photos and messages.",
+    flow: [
+      { t: "Purchase register and GSTR-2B", d: "Excel and JSON files uploaded per client." },
+      { t: "Importers", d: "Parsed and validated with pandas, openpyxl and Pydantic." },
+      { t: "Matching engine", d: "Fuzzy invoice-number matching with RapidFuzz and exact amounts with Python Decimal." },
+      { t: "Exception dashboard", d: "Staff see only missing invoices and mismatches, not thousands of matched rows." },
+      { t: "Supplier follow-up", d: "Planned: drafted reminders to suppliers who haven't filed." }
+    ],
+    decisions: [
+      { h: "Row-level security per firm", p: "Each request runs SET LOCAL app.firm_id inside its transaction, and Postgres policies only return that firm's rows." },
+      { h: "The app never owns the tables", p: "Owners and superusers bypass RLS, so the API connects as a separate gst_app role. Migrations run as gst_owner." },
+      { h: "Tamper-proof audit log", p: "The runtime role cannot update or delete rows in audit_log." },
+      { h: "No real client data in Git", p: "Real files stay in a gitignored folder. Tests use a synthetic data generator that runs in CI." }
+    ],
+    results: [
+      "Foundation shipped: Docker Compose with Postgres, Redis and the API, migrations on start, and a health check.",
+      "Planned in 13 phases, each one a feature with its own done-when checks and decision records."
+    ],
+    live: null,
+    github: "https://github.com/akshatjain122004/gst-recon-agent"
+  },
+  {
+    id: "ctae-connect",
+    title: "CTAE Connect",
+    subtitle: "Alumni directory for CTAE Udaipur",
+    pitch: "Students sign in and find alumni by branch, batch, company or name, then reach them on LinkedIn or by email.",
+    status: "live", statusText: "Live",
+    stack: ["React","Vite","Tailwind","three.js","Node.js","Express","Prisma","PostgreSQL","Vercel"],
+    fact: { value: "5", label: "ways to search: branch, year, batch, company, name" },
+    stats: [
+      { value: "Full stack", label: "React front end, Express API, Postgres through Prisma" },
+      { value: "1", label: "Vercel project serving both the app and the API" },
+      { value: "2", label: "sign-in options: Google and email with password" }
+    ],
+    problem: [
+      "Students at my college want advice and referrals from seniors, but finding an alum at a particular company meant digging through a spreadsheet or asking around.",
+      "The alumni data existed. It just wasn't searchable or easy to act on."
+    ],
+    solution: [
+      "CTAE Connect is a signed-in directory. Students filter alumni by branch, passing year, batch, company and name, and contact them on LinkedIn or by email. Alumni can claim their profile.",
+      "An import script loads the alumni sheet from CSV, with a dry run first so mistakes are caught before they reach the database."
+    ],
+    callout: "Built for my own college, so a student can go from a company name to a senior's LinkedIn in a few clicks.",
+    flow: [
+      { t: "Alumni sheet", d: "CSV exported from the college's records." },
+      { t: "Import script", d: "Dry run first. A replace mode refuses to run if any profile has already been claimed." },
+      { t: "Postgres on Neon", d: "Accessed through Prisma, using pooled connections for the app and direct ones for migrations." },
+      { t: "Express API", d: "Runs as one serverless function on Vercel, with JWT sessions and Google sign-in." },
+      { t: "React directory", d: "Vite, Tailwind and react-three-fiber for the interface." }
+    ],
+    decisions: [
+      { h: "One deployment, free tier", p: "The React build and the Express API ship as a single Vercel project, with Neon Postgres for the database." },
+      { h: "Migrations by hand", p: "Database migrations are applied deliberately, never by the build, so a deploy can't change the schema by accident." },
+      { h: "Protecting claimed profiles", p: "Bulk re-imports can't wipe a profile an alum has already claimed and edited." },
+      { h: "Privacy by default", p: "The directory is only visible after sign-in." }
+    ],
+    results: [
+      "Deployed on Vercel at ctaeconnect.vercel.app.",
+      "Imports the full alumni sheet with a safe dry run."
+    ],
+    live: "https://ctaeconnect.vercel.app",
+    github: null,
+    githubNote: "Private repository"
+  },
+  {
+    id: "cli-agent",
+    title: "CLI Coding Agent",
+    subtitle: "Autonomous coding agent for the terminal",
+    pitch: "Takes an instruction in plain English, plans step by step, then writes and runs the code itself.",
+    status: "done", statusText: "Complete",
+    stack: ["Python","OpenAI GPT-4o","Pydantic","Tool calling","Structured outputs"],
+    fact: { value: "1", label: "sentence to generate a complete working to-do app" },
+    stats: [
+      { value: "5", label: "reasoning steps: start, plan, tool, observe, output" },
+      { value: "100%", label: "of steps are Pydantic-validated JSON" },
+      { value: "1", label: "prompt to build a full HTML, CSS and JS app" }
+    ],
+    problem: [
+      "Chat assistants give you code that you still have to copy, save and run yourself.",
+      "And when a model skips its reasoning, it often returns output that is malformed or doesn't do what was asked."
+    ],
+    solution: [
+      "The agent reasons in explicit steps (START, PLAN, TOOL, OBSERVE, OUTPUT) before producing anything. Each step is a structured JSON object validated with Pydantic and OpenAI's structured output API, so it can't skip a step or return a malformed one.",
+      "It has real tools: it writes files, runs shell commands and calls a live weather API, then reads the result before deciding what to do next."
+    ],
+    callout: "Asked to \"create a todo app with add and delete and a dark/light theme toggle\", it built the whole app on its own.",
+    flow: [
+      { t: "Your instruction", d: "Typed at the command line in plain English." },
+      { t: "Start and plan", d: "The agent restates the goal and plans, looping until it is ready to act." },
+      { t: "Tool call", d: "Writes files, runs shell commands or calls an API." },
+      { t: "Observe", d: "The tool's output is fed back into the conversation." },
+      { t: "Output", d: "The final answer or generated project." }
+    ],
+    decisions: [
+      { h: "Structured outputs at every step", p: "Type-safe JSON parsed with OpenAI's .parse() and Pydantic models, not free text that needs regex." },
+      { h: "Chain-of-thought as a protocol", p: "Reasoning is a required step in the schema rather than a hint in the prompt." },
+      { h: "Multi-turn memory", p: "The full conversation is kept for the session, so you can ask for follow-up changes." }
+    ],
+    code: `👉 Create a todo app with a dark/light theme toggle
+🧠 User wants a frontend todo application
+🧠 Should include add/delete tasks and theme toggle
+🛠️ run_command(mkdir todo_app)
+🛠️ run_command(write index.html ...)
+🤖 Done! Todo app created at todo_app/index.html`,
+    results: [
+      "Generated a complete to-do app (HTML, CSS and JS) from a single sentence.",
+      "No malformed steps: every step is validated before the agent continues."
+    ],
+    live: null,
+    github: "https://github.com/akshatjain122004/CLI_Coding_Agent"
+  }
+];
+
+/* ------------------------------ helpers ------------------------------ */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
+const extIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+const ghIcon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>';
+const statusPill = p => `<span class="status ${p.status === "live" ? "live" : p.status === "building" ? "building" : ""}">${esc(p.statusText)}</span>`;
+const chips = (list, n) => `<div class="chips">${list.slice(0, n || list.length).map(s => `<span class="chip">${esc(s)}</span>`).join("")}</div>`;
+
+/* --------------------------- render the work -------------------------- */
+function renderWork(){
+  const [first, ...rest] = PROJECTS;
+  document.getElementById("featured-slot").innerHTML = `
+    <button class="featured" data-open="${first.id}" aria-label="Read the ${esc(first.title)} case study">
+      <div class="featured-body">
+        <div class="meta-row">${statusPill(first)}<span class="chip">Featured</span></div>
+        <h3>${esc(first.title)}</h3>
+        <p class="pitch">${esc(first.pitch)}</p>
+        ${chips(first.stack, 7)}
+        <span class="open-hint">Read the case study ${arrow}</span>
+      </div>
+      <div class="featured-side">
+        <div class="big-stat"><strong>${esc(first.fact.value)}</strong><span>${esc(first.fact.label)}</span></div>
+        <div class="mini-flow" aria-hidden="true"><b>Cache</b><i></i><b>Compiler</b><i></i><b>LLM fallback</b><i></i><b>Validators</b></div>
+      </div>
+    </button>`;
+  document.getElementById("proj-list").innerHTML = rest.map(p => `
+    <button class="proj" data-open="${p.id}" aria-label="Read the ${esc(p.title)} case study">
+      <div class="proj-top"><h3>${esc(p.title)}</h3>${statusPill(p)}</div>
+      <p class="pitch">${esc(p.pitch)}</p>
+      <div class="fact"><strong>${esc(p.fact.value)}</strong><span>${esc(p.fact.label)}</span></div>
+      ${chips(p.stack, 5)}
+      <span class="open-hint">Read the case study ${arrow}</span>
+    </button>`).join("");
+}
+
+/* ---------------------------- case study ----------------------------- */
+const caseEl = document.getElementById("case");
+const panel = document.getElementById("case-panel");
+let current = -1, lastFocus = null;
+
+function caseHTML(p){
+  const liveBtn = p.live
+    ? `<a class="btn btn-primary" href="${esc(p.live)}" target="_blank" rel="noopener">${extIcon} Open live demo</a>`
+    : `<span class="btn" aria-disabled="true">No public demo yet</span>`;
+  const ghBtn = p.github
+    ? `<a class="btn btn-ghost" href="${esc(p.github)}" target="_blank" rel="noopener">${ghIcon} View code on GitHub</a>`
+    : `<span class="btn" aria-disabled="true">${ghIcon} ${esc(p.githubNote || "Code not public")}</span>`;
+  const i = PROJECTS.indexOf(p);
+  const prev = PROJECTS[(i - 1 + PROJECTS.length) % PROJECTS.length];
+  const next = PROJECTS[(i + 1) % PROJECTS.length];
+  return `
+  <header class="case-head">
+    <div class="meta-row">${statusPill(p)}<span style="font-size:15px;color:#9FB0CF;margin-left:6px">${esc(p.subtitle)}</span></div>
+    <h2 id="case-title">${esc(p.title)}</h2>
+    <p class="pitch">${esc(p.pitch)}</p>
+    <div class="hero-actions">${liveBtn}${ghBtn}</div>
+    ${p.liveNote ? `<p style="font-size:14px;color:#8B9AB8;margin-top:14px">${esc(p.liveNote)}</p>` : ""}
+  </header>
+  <div class="case-stats">${p.stats.map(s => `<div><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span></div>`).join("")}</div>
+  <div class="case-body">
+    <section class="case-sec"><h3>The problem</h3><div class="prose">${p.problem.map(t => `<p>${esc(t)}</p>`).join("")}</div></section>
+    <section class="case-sec"><h3>How I solved it</h3><div class="prose">${p.solution.map(t => `<p>${esc(t)}</p>`).join("")}${p.callout ? `<p class="callout">${esc(p.callout)}</p>` : ""}</div></section>
+    <section class="case-sec"><h3>Architecture</h3><ol class="flow">${p.flow.map(f => `<li><b>${esc(f.t)}</b><span>${esc(f.d)}</span></li>`).join("")}</ol></section>
+    ${p.convo ? `<section class="case-sec"><h3>A real conversation</h3><div class="convo">${p.convo.map(([w, t]) => `<p class="${w === "Bot" ? "bot" : ""}"><b>${esc(w)}</b><span>${esc(t)}</span></p>`).join("")}</div></section>` : ""}
+    <section class="case-sec"><h3>Technical decisions</h3><div class="decisions">${p.decisions.map(d => `<div><h4>${esc(d.h)}</h4><p>${esc(d.p)}</p></div>`).join("")}</div></section>
+    ${p.code ? `<section class="case-sec"><h3>Example</h3><pre class="code">${esc(p.code)}</pre></section>` : ""}
+    <section class="case-sec"><h3>Results</h3><ul class="results">${p.results.map(r => `<li>${esc(r)}</li>`).join("")}</ul></section>
+    <section class="case-sec"><h3>Tech stack</h3>${chips(p.stack)}</section>
+    <nav class="case-foot" aria-label="More projects">
+      <button data-open="${prev.id}"><small>Previous project</small><b>${esc(prev.title)}</b></button>
+      <button data-open="${next.id}"><small>Next project</small><b>${esc(next.title)}</b></button>
+    </nav>
+  </div>`;
+}
+
+function openCase(id){
+  const i = PROJECTS.findIndex(p => p.id === id);
+  if (i < 0) return closeCase(true);
+  if (current < 0) lastFocus = document.activeElement;
+  current = i;
+  const p = PROJECTS[i];
+  document.getElementById("case-content").innerHTML = caseHTML(p);
+  document.getElementById("case-crumb").textContent = `Case study ${i + 1} of ${PROJECTS.length}`;
+  document.title = `${p.title} | Akshat Jain`;
+  caseEl.style.display = "block";
+  caseEl.setAttribute("aria-hidden", "false");
+  document.body.classList.add("locked");
+  requestAnimationFrame(() => { caseEl.classList.add("open"); panel.scrollTop = 0; panel.focus({preventScroll:true}); });
+}
+function closeCase(fromRoute){
+  if (current < 0) return;
+  current = -1;
+  caseEl.classList.remove("open");
+  caseEl.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("locked");
+  document.title = "Akshat Jain | AI & ML Engineer";
+  setTimeout(() => { if (current < 0) caseEl.style.display = ""; }, 300);
+  if (!fromRoute && location.hash.startsWith("#/work/")) history.pushState(null, "", location.pathname + "#work");
+  if (lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
+}
+function route(){
+  const m = location.hash.match(/^#\/work\/([\w-]+)/);
+  if (m) openCase(m[1]); else closeCase(true);
+}
+
+document.addEventListener("click", e => {
+  const opener = e.target.closest("[data-open]");
+  if (opener){ e.preventDefault(); location.hash = `#/work/${opener.dataset.open}`; return; }
+  if (e.target.closest("[data-close]")) closeCase(false);
+});
+document.getElementById("case-prev").onclick = () => location.hash = `#/work/${PROJECTS[(current - 1 + PROJECTS.length) % PROJECTS.length].id}`;
+document.getElementById("case-next").onclick = () => location.hash = `#/work/${PROJECTS[(current + 1) % PROJECTS.length].id}`;
+document.addEventListener("keydown", e => {
+  if (current < 0) return;
+  if (e.key === "Escape") closeCase(false);
+  if (e.key === "Tab"){ // keep focus inside the panel
+    const f = panel.querySelectorAll('a[href],button,[tabindex]:not([tabindex="-1"])');
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === panel)){ e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  }
+});
+window.addEventListener("hashchange", route);
+
+/* ------------------------- hero routing moment ------------------------ */
+function playRouter(){
+  const stages = [...document.querySelectorAll(".stage")];
+  const pulse = document.getElementById("pulse");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // The example question is answered by the compiler: cache misses, compiler hits, LLM is skipped.
+  const finish = () => { stages[0].classList.add("dim"); stages[1].classList.add("is-hit"); stages[2].classList.add("dim"); };
+  if (reduce || !pulse.animate){ finish(); return; }
+  const y = el => el.offsetTop + 18;
+  pulse.style.opacity = 1;
+  const anim = pulse.animate([
+    { transform:`translateY(${y(stages[0]) - 40}px)`, opacity:0 },
+    { transform:`translateY(${y(stages[0])}px)`, opacity:1, offset:.3 },
+    { transform:`translateY(${y(stages[0])}px)`, offset:.5 },
+    { transform:`translateY(${y(stages[1])}px)`, offset:.8 },
+    { transform:`translateY(${y(stages[1])}px)`, opacity:1 }
+  ], { duration:2200, delay:500, easing:"cubic-bezier(.4,0,.2,1)", fill:"forwards" });
+  anim.onfinish = () => pulse.animate([{opacity:1},{opacity:0}], {duration:250, fill:"forwards"});
+  setTimeout(() => stages[0].classList.add("dim"), 1700);
+  setTimeout(() => { stages[1].classList.add("is-hit"); stages[2].classList.add("dim"); }, 2500);
+}
+
+/* ------------------------------- init -------------------------------- */
+renderWork();
+route();
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(playRouter);
+document.getElementById("year").textContent = new Date().getFullYear();
+const head = document.querySelector(".site-head");
+addEventListener("scroll", () => head.classList.toggle("scrolled", scrollY > 8), { passive:true });
+</script>
 </body>
-
 </html>
