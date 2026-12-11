@@ -404,7 +404,7 @@ body.locked{overflow:hidden}
         <div class="skill-group">
           <h3>Engineering practice</h3>
           <p>Shipping and testing, with CI gates for model quality.</p>
-          <div class="chips"><span class="chip">Git and GitHub</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span><span class="chip">pytest</span><span class="chip">Jupyter</span><span class="chip">Render</span><span class="chip">Vercel</span></div>
+          <div class="chips"><span class="chip">Claude Code</span><span class="chip">Git and GitHub</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span><span class="chip">pytest</span><span class="chip">Jupyter</span><span class="chip">Render</span><span class="chip">Vercel</span></div>
         </div>
       </div>
     </div>
@@ -426,12 +426,12 @@ body.locked{overflow:hidden}
           <li>
             <p class="when">2023 to 2027</p>
             <h3>B.Tech, AI and Data Science Engineering</h3>
-            <p>College of Technology and Engineering, Udaipur. GPA 7.3. Coursework in data structures and algorithms, SQL, artificial intelligence, supervised learning and statistical modelling.</p>
+            <p>College of Technology and Engineering, Udaipur. GPA 7.66. Coursework in data structures and algorithms, SQL, artificial intelligence, supervised learning and statistical modelling.</p>
           </li>
           <li>
             <p class="when">Certification</p>
             <h3>Supervised Machine Learning: Regression and Classification</h3>
-            <p>Andrew Ng, DeepLearning.AI and Stanford on Coursera.</p>
+            <p>Andrew Ng, DeepLearning.AI and Stanford on Coursera. <a href="https://www.coursera.org/account/accomplishments/specialization/CU69A3C78P4V" target="_blank" rel="noopener">View certificate</a></p>
           </li>
         </ol>
       </div>
@@ -518,8 +518,8 @@ const PROJECTS = [
     stats: [
       { value: "87%", label: "of 312 logged questions answered without the LLM" },
       { value: "100%", label: "of 48 probe questions bypass the LLM, with correct tables" },
+      { value: "96.6%", label: "5-fold cross-validated accuracy of the intent classifier" },
       { value: "~600", label: "offline unit tests, plus a CI quality gate" },
-      { value: "$0.00017", label: "cost of an LLM fallback with gpt-4o-mini" }
     ],
     problem: [
       "People who need numbers from a database usually can't write SQL, so they wait for an analyst. The common shortcut is to send every question to an LLM, but that adds cost and latency to every query, and the model can write SQL that is wrong or unsafe to run on a production database.",
@@ -534,7 +534,7 @@ const PROJECTS = [
       { t: "Question in plain English", d: "Normalised, spell-checked and tokenised with spaCy." },
       { t: "Semantic cache", d: "fastembed embeddings (384-d) compared in pgvector. A hit needs similarity ≥ 0.92 and the same literals: numbers, statuses, categories and dates." },
       { t: "Own compiler", d: "Schema linker (synonyms, then RapidFuzz), intent classifier and entity extractor produce SQL from templates or an IR. Joins are found by shortest path in a schema graph." },
-      { t: "LLM fallback", d: "Low-confidence questions get a schema-aware prompt to gpt-4o-mini. Answers go to a review queue and the cache." },
+      { t: "LLM fallback", d: "A LangGraph router scores confidence from four signals. Low-confidence questions get a schema-aware prompt to gpt-4o-mini. Answers go to a review queue and the cache." },
       { t: "Validators", d: "Syntax check, sqlglot AST guard and a table and column whitelist." },
       { t: "Read-only Postgres", d: "Runs in a READ ONLY transaction with a 10 s timeout and a 1,000-row cap." }
     ],
@@ -547,6 +547,8 @@ const PROJECTS = [
     results: [
       "About 87% of 312 real questions answered without the LLM: 60% from the cache and 20% from the compiler.",
       "All 48 probe questions answered without an LLM call, with the correct tables.",
+      "Intent classifier (TF-IDF and logistic regression) reaches 96.6% accuracy in 5-fold cross-validation.",
+      "An LLM fallback costs about $0.00017 with gpt-4o-mini.",
       "Deployed on Render from main with Docker; /metrics reports cache hit rate, bypass rate and latency."
     ],
     live: "https://hybrid-nl2sql.onrender.com",
@@ -558,13 +560,14 @@ const PROJECTS = [
     title: "Hinglish Voice Receptionist",
     subtitle: "AI phone receptionist for small businesses",
     pitch: "Answers a clinic's phone in Hindi, English or Hinglish, books appointments, and sends a WhatsApp confirmation.",
-    status: "building", statusText: "In development",
+    status: "building", statusText: "Piloting",
     stack: ["Python","Pipecat","Sarvam AI","FastAPI","Chroma","WhatsApp API","Google Calendar","Streamlit"],
-    fact: { value: "2", label: "languages, Hindi and English, even mixed mid-sentence" },
+    fact: { value: "~500", label: "offline tests; piloted with a dental clinic" },
     stats: [
       { value: "Hinglish", label: "Understands callers who mix Hindi and English" },
       { value: "Tools", label: "are the only source of slots, prices and timings" },
-      { value: "4", label: "booking actions: check, book, cancel, reschedule" }
+      { value: "~500", label: "offline tests, written test-first, at zero API cost" },
+      { value: "Pilot", label: "with a dental clinic" }
     ],
     problem: [
       "Small clinics, salons and coaching centres in India lose customers to missed calls, because the one person at the front desk is also handling walk-ins.",
@@ -584,9 +587,9 @@ const PROJECTS = [
     ],
     decisions: [
       { h: "Grounded FAQ answers", p: "FAQs come from the business's own notes through retrieval. When nothing matches, it says it will confirm with staff instead of guessing." },
-      { h: "Booking safety", p: "Double-booking protection, and times blocked by hand in Google Calendar are respected." },
+      { h: "Race-condition-safe booking", p: "Two callers can't take the same slot. Calendar sync is two-way, so times blocked by hand in Google Calendar are respected." },
       { h: "Feels like a real call", p: "Barge-in, silence handling and short filler phrases while a slow lookup runs keep the conversation natural." },
-      { h: "Tested in Hinglish", p: "pytest with respx mocks for external APIs, plus golden Hinglish conversations as evaluations." }
+      { h: "Tested without paying for APIs", p: "About 500 offline tests written test-first, with respx mocks for external APIs and golden Hinglish conversations as evaluations." }
     ],
     convo: [
       ["Caller","Hello, kal shaam ko cleaning ka slot milega?"],
@@ -597,6 +600,7 @@ const PROJECTS = [
       ["Bot","Ravi ji, kal saade paanch baje cleaning book ho gayi. WhatsApp par confirmation bhej diya hai."]
     ],
     results: [
+      "Piloted with a dental clinic.",
       "End-to-end pipeline from phone audio to booking to WhatsApp confirmation.",
       "Streamlit dashboard showing appointments, call transcripts, unanswered questions and stats.",
       "Runs with Docker Compose behind a Cloudflare Tunnel."
